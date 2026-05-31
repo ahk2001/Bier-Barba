@@ -378,7 +378,268 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
     pointer-events: none;
 }
 #slotty-widget .slotty-container {
+    font-family: var(--sans) !important;
+    color: var(--white) !important;
+    background: rgba(10, 10, 10, 0.4) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(159, 112, 42, 0.15) !important;
+    border-radius: 0px !important;
+    padding: 24px !important;
     margin: 0 auto !important;
+    box-shadow: none !important;
+}
+
+#slotty-widget h3, 
+#slotty-widget h4, 
+#slotty-widget .slotty-landing h3, 
+#slotty-widget .slotty-step-content h3 {
+    font-family: var(--display) !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: var(--white) !important;
+}
+
+/* Stepper */
+#slotty-widget .step-node {
+    font-family: var(--display) !important;
+    border-radius: 0px !important;
+    background: var(--black-light) !important;
+    border: 2px solid rgba(159, 112, 42, 0.2) !important;
+    color: var(--gray-light) !important;
+}
+#slotty-widget .step-node.active {
+    background: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: var(--black) !important;
+    box-shadow: 0 0 15px rgba(159, 112, 42, 0.3) !important;
+    transform: scale(1.1) !important;
+}
+#slotty-widget .step-node.completed {
+    background: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: var(--black) !important;
+}
+#slotty-widget .step-label {
+    font-family: var(--sans) !important;
+    font-size: 9px !important;
+    letter-spacing: 0.15em !important;
+}
+#slotty-widget .step-node.active .step-label {
+    color: var(--gold) !important;
+}
+
+/* Cards (Serviços e Staff) */
+#slotty-widget .slotty-card {
+    background: rgba(20, 20, 20, 0.5) !important;
+    border: 1px solid rgba(159, 112, 42, 0.15) !important;
+    border-radius: 0px !important;
+    transition: all 0.3s ease !important;
+}
+#slotty-widget .slotty-card:hover {
+    background: rgba(159, 112, 42, 0.05) !important;
+    border-color: var(--gold) !important;
+    transform: translateX(4px) !important;
+}
+#slotty-widget .slotty-card.selected {
+    background: rgba(159, 112, 42, 0.1) !important;
+    border-color: var(--gold) !important;
+}
+#slotty-widget .slotty-card-info h4 {
+    font-family: var(--sans) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0px !important;
+}
+#slotty-widget .slotty-price {
+    color: var(--gold) !important;
+}
+
+/* Calendário */
+#slotty-widget .slotty-calendar {
+    background: rgba(20, 20, 20, 0.3) !important;
+    border: 1px solid rgba(159, 112, 42, 0.15) !important;
+    border-radius: 0px !important;
+}
+#slotty-widget .calendar-nav-btn {
+    background: rgba(159, 112, 42, 0.1) !important;
+    border: 1px solid rgba(159, 112, 42, 0.2) !important;
+    border-radius: 0px !important;
+    color: var(--white) !important;
+}
+#slotty-widget .calendar-nav-btn:hover {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+}
+#slotty-widget .calendar-day {
+    border-radius: 0px !important;
+}
+#slotty-widget .calendar-day:hover:not(.disabled) {
+    background: rgba(159, 112, 42, 0.1) !important;
+    border-color: rgba(159, 112, 42, 0.3) !important;
+}
+#slotty-widget .calendar-day.selected {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+    font-weight: 700 !important;
+}
+#slotty-widget .calendar-day.today {
+    border-color: rgba(159, 112, 42, 0.5) !important;
+    color: var(--gold) !important;
+}
+#slotty-widget .calendar-day.selected.today {
+    color: var(--black) !important;
+}
+
+/* Slots de Horários */
+#slotty-widget .slot-btn {
+    background: rgba(20, 20, 20, 0.5) !important;
+    border: 1px solid rgba(159, 112, 42, 0.15) !important;
+    border-radius: 0px !important;
+    color: var(--white) !important;
+}
+#slotty-widget .slot-btn:hover:not(.disabled) {
+    border-color: var(--gold) !important;
+    background: rgba(159, 112, 42, 0.1) !important;
+}
+#slotty-widget .slot-btn.selected {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+    border-color: var(--gold) !important;
+    font-weight: 700 !important;
+}
+
+/* Inputs (Campos de Dados) */
+#slotty-widget .slotty-input-group label {
+    font-family: var(--sans) !important;
+    font-size: 0.65rem !important;
+    letter-spacing: 0.25em !important;
+    text-transform: uppercase !important;
+    color: var(--gray-light) !important;
+}
+#slotty-widget .slotty-input {
+    width: 100% !important;
+    padding: 1rem 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(159, 112, 42, 0.2) !important;
+    border-radius: 0px !important;
+    color: var(--white) !important;
+    font-family: var(--sans) !important;
+    font-size: 0.95rem !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+    transition: border-color 0.3s ease !important;
+}
+#slotty-widget .slotty-input:focus {
+    border-bottom-color: var(--gold) !important;
+}
+#slotty-widget .slotty-input::placeholder {
+    color: var(--gray) !important;
+}
+
+/* Botões */
+#slotty-widget .slotty-btn {
+    border-radius: 0px !important;
+    font-family: var(--sans) !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.25em !important;
+    text-transform: uppercase !important;
+    padding: 1.2rem !important;
+    transition: all 0.4s ease !important;
+}
+#slotty-widget .btn-primary {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+}
+#slotty-widget .btn-primary:hover:not(:disabled) {
+    background: var(--gold-dark) !important;
+}
+#slotty-widget .btn-secondary {
+    background: transparent !important;
+    border: 1px solid var(--gold) !important;
+    color: var(--gold) !important;
+}
+#slotty-widget .btn-secondary:hover {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+}
+
+/* Opções iniciais de Landing */
+#slotty-widget .slotty-landing-btn {
+    background: rgba(20, 20, 20, 0.5) !important;
+    border: 1px solid rgba(159, 112, 42, 0.15) !important;
+    border-radius: 0px !important;
+}
+#slotty-widget .slotty-landing-btn:hover {
+    background: rgba(159, 112, 42, 0.05) !important;
+    border-color: var(--gold) !important;
+    transform: translateY(-2px) !important;
+}
+#slotty-widget .slotty-landing-icon {
+    border-radius: 0px !important;
+    background: rgba(159, 112, 42, 0.15) !important;
+    color: var(--gold) !important;
+}
+#slotty-widget .slotty-landing-text h4 {
+    font-family: var(--sans) !important;
+    text-transform: none !important;
+    letter-spacing: 0px !important;
+}
+
+/* Gerenciamento de Agendamentos */
+#slotty-widget .slotty-appt-card {
+    background: rgba(20, 20, 20, 0.5) !important;
+    border: 1px solid rgba(159, 112, 42, 0.15) !important;
+    border-radius: 0px !important;
+}
+#slotty-widget .slotty-appt-card:hover {
+    border-color: var(--gold) !important;
+}
+#slotty-widget .slotty-back-btn {
+    border-radius: 0px !important;
+    background: rgba(159, 112, 42, 0.1) !important;
+    border: 1px solid rgba(159, 112, 42, 0.2) !important;
+    color: var(--white) !important;
+}
+#slotty-widget .slotty-back-btn:hover {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+}
+#slotty-widget .slotty-search-btn {
+    border-radius: 0px !important;
+    background: var(--gold) !important;
+    color: var(--black) !important;
+    font-family: var(--sans) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-size: 11px !important;
+}
+#slotty-widget .slotty-search-btn:hover {
+    background: var(--gold-dark) !important;
+}
+#slotty-widget .slotty-appt-status.pending {
+    background: rgba(159, 112, 42, 0.15) !important;
+    color: var(--gold) !important;
+}
+#slotty-widget .slotty-appt-btn {
+    border-radius: 0px !important;
+}
+#slotty-widget .slotty-appt-btn.edit {
+    background: rgba(159, 112, 42, 0.12) !important;
+    color: var(--gold) !important;
+}
+#slotty-widget .slotty-appt-btn.edit:hover {
+    background: rgba(159, 112, 42, 0.25) !important;
+}
+
+/* Modais de Edição e Confirmação */
+#slotty-widget .slotty-edit-overlay, 
+#slotty-widget .slotty-confirm-overlay {
+    border-radius: 0px !important;
+    background: rgba(10, 10, 10, 0.95) !important;
 }
 </style>
 </head>
