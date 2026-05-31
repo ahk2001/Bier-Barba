@@ -377,6 +377,9 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
     visibility: hidden;
     pointer-events: none;
 }
+#slotty-widget .slotty-container {
+    margin: 0 auto !important;
+}
 </style>
 </head>
 <body class="preloading">
@@ -687,51 +690,7 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
 <span class="section-tag-text">Visite a Bier &amp; Barba</span>
 </div>
 <h2 class="section-title reveal reveal-delay-1">AGENDE SEU <span class="italic">Horário</span></h2>
-<form class="booking-form reveal reveal-delay-2" onsubmit="event.preventDefault();">
-<div class="form-row">
-<div class="form-group">
-<label>Nome</label>
-<input placeholder="Seu nome" type="text"/>
-</div>
-<div class="form-group">
-<label>Sobrenome</label>
-<input placeholder="Seu sobrenome" type="text"/>
-</div>
-</div>
-<div class="form-row">
-<div class="form-group">
-<label>E-mail</label>
-<input placeholder="seu@email.com" type="email"/>
-</div>
-<div class="form-group">
-<label>Telefone</label>
-<input placeholder="(11) 99999-0000" type="tel"/>
-</div>
-</div>
-<div class="form-group">
-<label>Selecione o Serviço</label>
-<select>
-<option value="">Escolha um serviço...</option>
-<option value="corte">Corte Clássico</option>
-<option value="barba">Barba Premium</option>
-<option value="combo">Combo Bier &amp; Barba</option>
-</select>
-</div>
-<div class="form-row">
-<div class="form-group">
-<label>Data</label>
-<input type="date"/>
-</div>
-<div class="form-group">
-<label>Horário</label>
-<input type="time"/>
-</div>
-</div>
-<button class="btn-submit" type="submit">
-<span>Reservar Agora</span>
-<svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
-</button>
-</form>
+<div id="slotty-widget" class="reveal reveal-delay-2"></div>
 </div>
 </div>
 </section>
@@ -917,4 +876,6 @@ statNumbers.forEach(el => statsObserver.observe(el));
         percentageText.innerText = `${progress.toString().padStart(2, '0')}%`;
     }, 120);
 </script>
+<!-- Slotty Widget Integration -->
+<script src="https://somos-slotty.vercel.app/widget.js" data-tenant="bier-e-barba"></script>
 </body></html>
