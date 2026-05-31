@@ -377,270 +377,6 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
     visibility: hidden;
     pointer-events: none;
 }
-#slotty-widget .slotty-container {
-    font-family: var(--sans) !important;
-    color: var(--white) !important;
-    background: rgba(10, 10, 10, 0.4) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(159, 112, 42, 0.15) !important;
-    border-radius: 0px !important;
-    padding: 24px !important;
-    margin: 0 auto !important;
-    box-shadow: none !important;
-}
-
-#slotty-widget h3, 
-#slotty-widget h4, 
-#slotty-widget .slotty-landing h3, 
-#slotty-widget .slotty-step-content h3 {
-    font-family: var(--display) !important;
-    letter-spacing: 0.1em !important;
-    text-transform: uppercase !important;
-    color: var(--white) !important;
-}
-
-/* Stepper */
-#slotty-widget .step-node {
-    font-family: var(--display) !important;
-    border-radius: 0px !important;
-    background: var(--black-light) !important;
-    border: 2px solid rgba(159, 112, 42, 0.2) !important;
-    color: var(--gray-light) !important;
-}
-#slotty-widget .step-node.active {
-    background: var(--gold) !important;
-    border-color: var(--gold) !important;
-    color: var(--black) !important;
-    box-shadow: 0 0 15px rgba(159, 112, 42, 0.3) !important;
-    transform: scale(1.1) !important;
-}
-#slotty-widget .step-node.completed {
-    background: var(--gold) !important;
-    border-color: var(--gold) !important;
-    color: var(--black) !important;
-}
-#slotty-widget .step-label {
-    font-family: var(--sans) !important;
-    font-size: 9px !important;
-    letter-spacing: 0.15em !important;
-}
-#slotty-widget .step-node.active .step-label {
-    color: var(--gold) !important;
-}
-
-/* Cards (Serviços e Staff) */
-#slotty-widget .slotty-card {
-    background: rgba(20, 20, 20, 0.5) !important;
-    border: 1px solid rgba(159, 112, 42, 0.15) !important;
-    border-radius: 0px !important;
-    transition: all 0.3s ease !important;
-}
-#slotty-widget .slotty-card:hover {
-    background: rgba(159, 112, 42, 0.05) !important;
-    border-color: var(--gold) !important;
-    transform: translateX(4px) !important;
-}
-#slotty-widget .slotty-card.selected {
-    background: rgba(159, 112, 42, 0.1) !important;
-    border-color: var(--gold) !important;
-}
-#slotty-widget .slotty-card-info h4 {
-    font-family: var(--sans) !important;
-    font-size: 15px !important;
-    font-weight: 600 !important;
-    text-transform: none !important;
-    letter-spacing: 0px !important;
-}
-#slotty-widget .slotty-price {
-    color: var(--gold) !important;
-}
-
-/* Calendário */
-#slotty-widget .slotty-calendar {
-    background: rgba(20, 20, 20, 0.3) !important;
-    border: 1px solid rgba(159, 112, 42, 0.15) !important;
-    border-radius: 0px !important;
-}
-#slotty-widget .calendar-nav-btn {
-    background: rgba(159, 112, 42, 0.1) !important;
-    border: 1px solid rgba(159, 112, 42, 0.2) !important;
-    border-radius: 0px !important;
-    color: var(--white) !important;
-}
-#slotty-widget .calendar-nav-btn:hover {
-    background: var(--gold) !important;
-    color: var(--black) !important;
-}
-#slotty-widget .calendar-day {
-    border-radius: 0px !important;
-}
-#slotty-widget .calendar-day:hover:not(.disabled) {
-    background: rgba(159, 112, 42, 0.1) !important;
-    border-color: rgba(159, 112, 42, 0.3) !important;
-}
-#slotty-widget .calendar-day.selected {
-    background: var(--gold) !important;
-    color: var(--black) !important;
-    font-weight: 700 !important;
-}
-#slotty-widget .calendar-day.today {
-    border-color: rgba(159, 112, 42, 0.5) !important;
-    color: var(--gold) !important;
-}
-#slotty-widget .calendar-day.selected.today {
-    color: var(--black) !important;
-}
-
-/* Slots de Horários */
-#slotty-widget .slot-btn {
-    background: rgba(20, 20, 20, 0.5) !important;
-    border: 1px solid rgba(159, 112, 42, 0.15) !important;
-    border-radius: 0px !important;
-    color: var(--white) !important;
-}
-#slotty-widget .slot-btn:hover:not(.disabled) {
-    border-color: var(--gold) !important;
-    background: rgba(159, 112, 42, 0.1) !important;
-}
-#slotty-widget .slot-btn.selected {
-    background: var(--gold) !important;
-    color: var(--black) !important;
-    border-color: var(--gold) !important;
-    font-weight: 700 !important;
-}
-
-/* Inputs (Campos de Dados) */
-#slotty-widget .slotty-input-group label {
-    font-family: var(--sans) !important;
-    font-size: 0.65rem !important;
-    letter-spacing: 0.25em !important;
-    text-transform: uppercase !important;
-    color: var(--gray-light) !important;
-}
-#slotty-widget .slotty-input {
-    width: 100% !important;
-    padding: 1rem 0 !important;
-    background: transparent !important;
-    border: none !important;
-    border-bottom: 1px solid rgba(159, 112, 42, 0.2) !important;
-    border-radius: 0px !important;
-    color: var(--white) !important;
-    font-family: var(--sans) !important;
-    font-size: 0.95rem !important;
-    outline: none !important;
-    box-sizing: border-box !important;
-    transition: border-color 0.3s ease !important;
-}
-#slotty-widget .slotty-input:focus {
-    border-bottom-color: var(--gold) !important;
-}
-#slotty-widget .slotty-input::placeholder {
-    color: var(--gray) !important;
-}
-
-/* Botões */
-#slotty-widget .slotty-btn {
-    border-radius: 0px !important;
-    font-family: var(--sans) !important;
-    font-size: 0.75rem !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.25em !important;
-    text-transform: uppercase !important;
-    padding: 1.2rem !important;
-    transition: all 0.4s ease !important;
-}
-#slotty-widget .btn-primary {
-    background: var(--gold) !important;
-    color: var(--black) !important;
-}
-#slotty-widget .btn-primary:hover:not(:disabled) {
-    background: var(--gold-dark) !important;
-}
-#slotty-widget .btn-secondary {
-    background: transparent !important;
-    border: 1px solid var(--gold) !important;
-    color: var(--gold) !important;
-}
-#slotty-widget .btn-secondary:hover {
-    background: var(--gold) !important;
-    color: var(--black) !important;
-}
-
-/* Opções iniciais de Landing */
-#slotty-widget .slotty-landing-btn {
-    background: rgba(20, 20, 20, 0.5) !important;
-    border: 1px solid rgba(159, 112, 42, 0.15) !important;
-    border-radius: 0px !important;
-}
-#slotty-widget .slotty-landing-btn:hover {
-    background: rgba(159, 112, 42, 0.05) !important;
-    border-color: var(--gold) !important;
-    transform: translateY(-2px) !important;
-}
-#slotty-widget .slotty-landing-icon {
-    border-radius: 0px !important;
-    background: rgba(159, 112, 42, 0.15) !important;
-    color: var(--gold) !important;
-}
-#slotty-widget .slotty-landing-text h4 {
-    font-family: var(--sans) !important;
-    text-transform: none !important;
-    letter-spacing: 0px !important;
-}
-
-/* Gerenciamento de Agendamentos */
-#slotty-widget .slotty-appt-card {
-    background: rgba(20, 20, 20, 0.5) !important;
-    border: 1px solid rgba(159, 112, 42, 0.15) !important;
-    border-radius: 0px !important;
-}
-#slotty-widget .slotty-appt-card:hover {
-    border-color: var(--gold) !important;
-}
-#slotty-widget .slotty-back-btn {
-    border-radius: 0px !important;
-    background: rgba(159, 112, 42, 0.1) !important;
-    border: 1px solid rgba(159, 112, 42, 0.2) !important;
-    color: var(--white) !important;
-}
-#slotty-widget .slotty-back-btn:hover {
-    background: var(--gold) !important;
-    color: var(--black) !important;
-}
-#slotty-widget .slotty-search-btn {
-    border-radius: 0px !important;
-    background: var(--gold) !important;
-    color: var(--black) !important;
-    font-family: var(--sans) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.15em !important;
-    font-size: 11px !important;
-}
-#slotty-widget .slotty-search-btn:hover {
-    background: var(--gold-dark) !important;
-}
-#slotty-widget .slotty-appt-status.pending {
-    background: rgba(159, 112, 42, 0.15) !important;
-    color: var(--gold) !important;
-}
-#slotty-widget .slotty-appt-btn {
-    border-radius: 0px !important;
-}
-#slotty-widget .slotty-appt-btn.edit {
-    background: rgba(159, 112, 42, 0.12) !important;
-    color: var(--gold) !important;
-}
-#slotty-widget .slotty-appt-btn.edit:hover {
-    background: rgba(159, 112, 42, 0.25) !important;
-}
-
-/* Modais de Edição e Confirmação */
-#slotty-widget .slotty-edit-overlay, 
-#slotty-widget .slotty-confirm-overlay {
-    border-radius: 0px !important;
-    background: rgba(10, 10, 10, 0.95) !important;
-}
 </style>
 </head>
 <body class="preloading">
@@ -951,7 +687,55 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
 <span class="section-tag-text">Visite a Bier &amp; Barba</span>
 </div>
 <h2 class="section-title reveal reveal-delay-1">AGENDE SEU <span class="italic">Horário</span></h2>
-<div id="slotty-widget" class="reveal reveal-delay-2"></div>
+<form class="booking-form reveal reveal-delay-2" id="bier-booking-form">
+    <div class="form-row">
+        <div class="form-group">
+            <label>Nome</label>
+            <input id="booking-fname" placeholder="Seu nome" type="text" required/>
+        </div>
+        <div class="form-group">
+            <label>Sobrenome</label>
+            <input id="booking-lname" placeholder="Seu sobrenome" type="text" required/>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label>E-mail</label>
+            <input id="booking-email" placeholder="seu@email.com" type="email" required/>
+        </div>
+        <div class="form-group">
+            <label>Telefone</label>
+            <input id="booking-phone" placeholder="(11) 99999-0000" type="tel" required/>
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Selecione o Serviço</label>
+        <select id="booking-service" required>
+            <option value="">Carregando serviços...</option>
+        </select>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label>Data</label>
+            <input id="booking-date" type="date" required/>
+        </div>
+        <div class="form-group">
+            <label>Horário</label>
+            <select id="booking-time" required disabled>
+                <option value="">Selecione um serviço e data...</option>
+            </select>
+        </div>
+    </div>
+    
+    <!-- Cloudflare Turnstile Elegante -->
+    <div id="cf-turnstile-container" style="margin-top: 1rem; display: flex; justify-content: center;"></div>
+    
+    <button class="btn-submit" type="submit" id="booking-submit-btn">
+        <span>Reservar Agora</span>
+        <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+    </button>
+    <div id="booking-message" style="margin-top: 1rem; text-align: center; font-weight: 600; font-size: 0.9rem;"></div>
+</form>
 </div>
 </div>
 </section>
@@ -1137,6 +921,343 @@ statNumbers.forEach(el => statsObserver.observe(el));
         percentageText.innerText = `${progress.toString().padStart(2, '0')}%`;
     }, 120);
 </script>
-<!-- Slotty Widget Integration -->
-<script src="https://somos-slotty.vercel.app/widget.js" data-tenant="bier-e-barba"></script>
+<!-- Supabase JS & Cloudflare Turnstile integration -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<!-- Slotty Headless Integration Logic -->
+<script>
+(async function initHeadlessBooking() {
+    const SUPABASE_URL = 'https://lmkmgyxeqkkicywahhfs.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxta21neXhlcWtraWN5d2FoaGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0OTE2MDcsImV4cCI6MjA5MzA2NzYwN30.MVk7zdKpBKmQ3Vgp9iyj6Yy9yK1k3q5xmhcvYSrmoRg';
+    const slug = 'bier-e-barba';
+    
+    let supabaseClient;
+    let TENANT_ID;
+    let timezone = 'America/Sao_Paulo';
+    let services = [];
+    let selectedService = null;
+    let selectedStaff = null;
+    let turnstileToken = '';
+    let turnstileRendered = false;
+
+    // Elementos DOM
+    const form = document.getElementById('bier-booking-form');
+    const serviceSelect = document.getElementById('booking-service');
+    const dateInput = document.getElementById('booking-date');
+    const timeSelect = document.getElementById('booking-time');
+    const submitBtn = document.getElementById('booking-submit-btn');
+    const messageDiv = document.getElementById('booking-message');
+
+    // Funções Auxiliares de Fuso Horário
+    function getNowInTimezoneParts(tz) {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: tz || 'America/Sao_Paulo',
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+        });
+        const parts = formatter.formatToParts(now).reduce((acc, part) => {
+            acc[part.type] = part.value;
+            return acc;
+        }, {});
+        return {
+            date: `${parts.year}-${parts.month}-${parts.day}`,
+            time: `${parts.hour}:${parts.minute}`
+        };
+    }
+
+    function convertToISOInTimezone(dateStr, timeStr, tz) {
+        const local = new Date(`${dateStr}T${timeStr}`);
+        const formatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: tz,
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+        });
+        const parts = formatter.formatToParts(local).reduce((acc, part) => {
+            acc[part.type] = part.value;
+            return acc;
+        }, {});
+        const tzDate = new Date(`${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}`);
+        const diff = local.getTime() - tzDate.getTime();
+        return new Date(local.getTime() + diff).toISOString();
+    }
+
+    // Inicialização
+    try {
+        supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        // Busca o Tenant
+        const { data: tenantData, error: tenantError } = await supabaseClient
+            .from('tenants')
+            .select('id, timezone')
+            .eq('slug', slug)
+            .single();
+            
+        if (tenantError || !tenantData) {
+            console.error("Erro ao carregar estabelecimento:", tenantError);
+            return;
+        }
+        
+        TENANT_ID = tenantData.id;
+        timezone = tenantData.timezone || 'America/Sao_Paulo';
+
+        // Restringe a data mínima no input para "hoje"
+        const nowParts = getNowInTimezoneParts(timezone);
+        dateInput.min = nowParts.date;
+
+        // Busca os Serviços
+        const { data: servicesData, error: servicesError } = await supabaseClient
+            .from('services')
+            .select('*')
+            .eq('tenant_id', TENANT_ID)
+            .eq('is_active', true)
+            .is('deleted_at', null);
+
+        if (servicesError) {
+            console.error("Erro ao carregar serviços:", servicesError);
+            return;
+        }
+
+        services = servicesData;
+        
+        // Popula os Serviços
+        serviceSelect.innerHTML = '<option value="">Escolha um serviço...</option>';
+        services.forEach(svc => {
+            const opt = document.createElement('option');
+            opt.value = svc.id;
+            opt.textContent = `${svc.name} - R$ ${svc.price.toFixed(2)} (${svc.duration_minutes} min)`;
+            serviceSelect.appendChild(opt);
+        });
+
+    } catch (e) {
+        console.error("Slotty Headless Error:", e);
+    }
+
+    // Eventos
+    serviceSelect.addEventListener('change', async () => {
+        const val = serviceSelect.value;
+        selectedService = services.find(s => s.id === val) || null;
+        selectedStaff = null; // Reset
+        timeSelect.innerHTML = '<option value="">Selecione um serviço e data...</option>';
+        timeSelect.disabled = true;
+        
+        if (selectedService && dateInput.value) {
+            await updateAvailableTimes();
+        }
+    });
+
+    dateInput.addEventListener('change', async () => {
+        timeSelect.innerHTML = '<option value="">Selecione um serviço e data...</option>';
+        timeSelect.disabled = true;
+        
+        if (selectedService && dateInput.value) {
+            await updateAvailableTimes();
+        }
+    });
+
+    // Buscar horários livres
+    async function updateAvailableTimes() {
+        if (!selectedService || !dateInput.value) return;
+
+        timeSelect.innerHTML = '<option value="">Buscando horários disponíveis...</option>';
+        timeSelect.disabled = true;
+
+        try {
+            const dateStr = dateInput.value;
+            const dateObj = new Date(`${dateStr}T00:00:00`);
+            const dayOfWeek = dateObj.getDay();
+            const duration = selectedService.duration_minutes;
+
+            // 1. Busca os profissionais associados a este serviço
+            const { data: staffData, error: staffError } = await supabaseClient
+                .from('staff_services')
+                .select(`staff:staff_id ( id, name, is_active, deleted_at )`)
+                .eq('service_id', selectedService.id)
+                .eq('tenant_id', TENANT_ID);
+
+            if (staffError) throw staffError;
+
+            const activeStaffList = staffData
+                .map(item => item.staff)
+                .filter(s => s && s.is_active && !s.deleted_at);
+
+            if (activeStaffList.length === 0) {
+                timeSelect.innerHTML = '<option value="">Nenhum profissional disponível para este serviço</option>';
+                return;
+            }
+
+            // Seleciona o primeiro profissional ativo para o serviço por padrão (invisível)
+            selectedStaff = activeStaffList[0];
+
+            // 2. Busca expediente, horário do profissional e consultas
+            const [bhRes, shRes, appRes] = await Promise.all([
+                supabaseClient.from('business_hours').select('*').eq('tenant_id', TENANT_ID).eq('day_of_week', dayOfWeek).single(),
+                supabaseClient.from('staff_working_hours').select('*').eq('tenant_id', TENANT_ID).eq('staff_id', selectedStaff.id).eq('day_of_week', dayOfWeek).maybeSingle(),
+                supabaseClient.from('appointments').select('start_time, end_time, status').eq('tenant_id', TENANT_ID).eq('staff_id', selectedStaff.id).gte('start_time', `${dateStr}T00:00:00`).lte('start_time', `${dateStr}T23:59:59`).is('deleted_at', null)
+            ]);
+
+            const bh = bhRes.data;
+            const sh = shRes.data;
+            const appointments = (appRes.data || []).filter(app => app.status !== 'cancelled');
+
+            if (!bh || bh.is_closed) {
+                timeSelect.innerHTML = '<option value="">Barbearia fechada neste dia</option>';
+                return;
+            }
+            if (sh && sh.is_closed) {
+                timeSelect.innerHTML = '<option value="">Nenhum horário disponível para este profissional</option>';
+                return;
+            }
+
+            let openTime = bh.open_time || '09:00';
+            let closeTime = bh.close_time || '18:00';
+            if (sh) {
+                if (sh.open_time > openTime) openTime = sh.open_time;
+                if (sh.close_time < closeTime) closeTime = sh.close_time;
+            }
+
+            const nowParts = getNowInTimezoneParts(timezone);
+            const isToday = dateStr === nowParts.date;
+            const currentTimeStr = nowParts.time;
+
+            const slots = [];
+            let current = new Date(`${dateStr}T${openTime}`);
+            const endLimit = new Date(`${dateStr}T${closeTime}`);
+
+            while (current < endLimit) {
+                const sStart = current.toTimeString().substring(0, 5);
+                const sEnd = new Date(current.getTime() + duration * 60000);
+                const sEndStr = sEnd.toTimeString().substring(0, 5);
+
+                if (sEnd <= endLimit) {
+                    // Pula horários que já passaram
+                    if (isToday && sStart <= currentTimeStr) {
+                        current = new Date(current.getTime() + 30 * 60000);
+                        continue;
+                    }
+
+                    const isBusy = appointments.some(app => {
+                        const aStart = new Date(app.start_time).toTimeString().substring(0, 5);
+                        const aEnd = new Date(app.end_time).toTimeString().substring(0, 5);
+                        return (sStart < aEnd && sEndStr > aStart);
+                    });
+
+                    const isBreak = [...(bh.breaks || []), ...(sh?.breaks || [])].some(brk => (sStart < brk.end.substring(0, 5) && sEndStr > brk.start.substring(0, 5)));
+
+                    if (!isBusy && !isBreak) slots.push(sStart);
+                }
+                current = new Date(current.getTime() + 30 * 60000);
+            }
+
+            timeSelect.innerHTML = '';
+            if (slots.length === 0) {
+                timeSelect.innerHTML = '<option value="">Nenhum horário livre neste dia</option>';
+            } else {
+                timeSelect.innerHTML = '<option value="">Escolha um horário...</option>';
+                slots.forEach(slot => {
+                    const opt = document.createElement('option');
+                    opt.value = slot;
+                    opt.textContent = slot;
+                    timeSelect.appendChild(opt);
+                });
+                timeSelect.disabled = false;
+            }
+
+            // Renderiza o Turnstile de segurança (se ainda não renderizado)
+            if (window.turnstile && !turnstileRendered) {
+                const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+                const sitekey = isLocal ? '1x00000000000000000000AA' : '0x4AAAAAADQxpMsRW9zFdvyn';
+
+                window.turnstile.render('#cf-turnstile-container', {
+                    sitekey: sitekey,
+                    callback: function(token) {
+                        turnstileToken = token;
+                    },
+                    'error-callback': function() {
+                        turnstileToken = '';
+                    },
+                    'expired-callback': function() {
+                        turnstileToken = '';
+                    }
+                });
+                turnstileRendered = true;
+            }
+
+        } catch (e) {
+            console.error("Erro ao buscar horários:", e);
+            timeSelect.innerHTML = '<option value="">Erro ao buscar horários</option>';
+        }
+    }
+
+    // Submissão do Formulário
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const fname = document.getElementById('booking-fname').value.trim();
+        const lname = document.getElementById('booking-lname').value.trim();
+        const email = document.getElementById('booking-email').value.trim();
+        const phone = document.getElementById('booking-phone').value.trim();
+        const dateVal = dateInput.value;
+        const timeVal = timeSelect.value;
+
+        if (!selectedService || !selectedStaff || !dateVal || !timeVal) {
+            alert("Por favor, preencha todos os campos do formulário.");
+            return;
+        }
+
+        if (!turnstileToken) {
+            alert("Por favor, resolva a validação de segurança do Cloudflare Turnstile antes de confirmar.");
+            return;
+        }
+
+        messageDiv.style.color = 'var(--white)';
+        messageDiv.innerHTML = 'Enviando sua reserva...';
+        submitBtn.disabled = true;
+
+        try {
+            const startISO = convertToISOInTimezone(dateVal, timeVal, timezone);
+            const startDate = new Date(startISO);
+            const endDate = new Date(startDate.getTime() + selectedService.duration_minutes * 60000);
+            const endISO = endDate.toISOString();
+
+            const response = await fetch(`${SUPABASE_URL}/functions/v1/submit-booking`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                },
+                body: JSON.stringify({
+                    tenant_slug: slug,
+                    staff_id: selectedStaff.id,
+                    date: dateVal,
+                    start_time: startISO,
+                    end_time: endISO,
+                    service_ids: [selectedService.id],
+                    customer_name: `${fname} ${lname}`,
+                    customer_email: email,
+                    customer_phone: phone,
+                    turnstile_token: turnstileToken
+                })
+            });
+
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Erro ao agendar horário');
+
+            messageDiv.style.color = '#a3cf9a';
+            messageDiv.innerHTML = '✓ Reservado! Seu agendamento foi salvo com sucesso.';
+            form.reset();
+            if (window.turnstile) window.turnstile.reset();
+            turnstileToken = '';
+            timeSelect.innerHTML = '<option value="">Selecione um serviço e data...</option>';
+            timeSelect.disabled = true;
+
+        } catch (err) {
+            messageDiv.style.color = '#ff6b6b';
+            messageDiv.innerHTML = err.message;
+        } finally {
+            submitBtn.disabled = false;
+        }
+    });
+})();
+</script>
 </body></html>
