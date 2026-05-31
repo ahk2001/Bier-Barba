@@ -152,10 +152,11 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
     text-align: center; 
     position: relative; 
     z-index: 2; 
-    min-height: 220px; 
+    height: 240px !important; 
     display: flex;
     flex-direction: column;
     justify-content: center;
+    overflow: hidden;
 }
 .testimonial-item { display: none; animation: fadeIn 0.6s ease; }
 .testimonial-item.active { display: block; }
@@ -198,11 +199,197 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
     border-bottom-color: rgba(159,112,42,0.1) !important;
     color: var(--gray) !important;
 }
-input[type="date"]::-webkit-calendar-picker-indicator {
+#booking-date {
+    cursor: pointer;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239f702a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'%3E%3C/rect%3E%3Cline x1='16' y1='2' x2='16' y2='6'%3E%3C/line%3E%3Cline x1='8' y1='2' x2='8' y2='6'%3E%3C/line%3E%3Cline x1='3' y1='10' x2='21' y2='10'%3E%3C/line%3E%3C/svg%3E");
     background-repeat: no-repeat;
+    background-position: right center;
     background-size: 1.1rem;
+    padding-right: 2rem;
+}
+.custom-calendar-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-width: 320px;
+    background: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--gold);
+    z-index: 100;
+    padding: 1.25rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+}
+.custom-calendar-popover.active {
+    display: block;
+}
+.custom-calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+.custom-calendar-header h4 {
+    font-family: var(--display) !important;
+    font-size: 1.2rem !important;
+    color: var(--white) !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    margin: 0 !important;
+}
+.custom-calendar-nav-btn {
+    background: rgba(159, 112, 42, 0.1);
+    border: 1px solid rgba(159, 112, 42, 0.2);
+    color: var(--gold);
+    width: 30px;
+    height: 30px;
     cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+.custom-calendar-nav-btn:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+.custom-calendar-nav-btn:disabled {
+    opacity: 0.15;
+    cursor: not-allowed;
+}
+.custom-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+}
+.custom-calendar-day-label {
+    font-size: 0.65rem;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 6px 0;
+}
+.custom-calendar-day {
+    font-size: 0.85rem;
+    color: var(--white-dim);
+    padding: 8px 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+.custom-calendar-day:hover:not(.disabled) {
+    background: rgba(159, 112, 42, 0.15);
+    color: var(--gold);
+    border-color: rgba(159, 112, 42, 0.3);
+}
+.custom-calendar-day.selected {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 700;
+}
+.custom-calendar-day.today {
+    border-color: rgba(159, 112, 42, 0.5);
+    color: var(--gold);
+}
+.custom-calendar-day.selected.today {
+    color: var(--black);
+}
+.custom-calendar-day.disabled {
+    opacity: 0.15;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+/* =========================================
+   ESTILOS DOS DROPDOWNS CUSTOMIZADOS (SELECTS)
+   ========================================= */
+.custom-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+.custom-select-trigger {
+    width: 100%;
+    padding: 1rem 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(159,112,42,0.2);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.3s ease;
+    user-select: none;
+}
+.custom-select-trigger:after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--gold);
+    transition: transform 0.3s ease;
+}
+.custom-select-wrapper.open .custom-select-trigger {
+    border-bottom-color: var(--gold);
+}
+.custom-select-wrapper.open .custom-select-trigger:after {
+    transform: rotate(180deg);
+}
+.custom-select-trigger.disabled {
+    opacity: 0.4 !important;
+    cursor: not-allowed;
+    border-bottom-color: rgba(159,112,42,0.1) !important;
+    color: var(--gray) !important;
+}
+.custom-select-trigger.disabled:after {
+    border-top-color: rgba(159,112,42,0.3);
+}
+.custom-select-options {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--gold);
+    z-index: 105;
+    max-height: 250px;
+    overflow-y: auto;
+    margin-top: 0.5rem;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+}
+.custom-select-wrapper.open .custom-select-options {
+    display: block;
+}
+.custom-select-option {
+    padding: 0.9rem 1.2rem;
+    font-size: 0.9rem;
+    color: var(--white-dim);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+.custom-select-option:hover {
+    background: rgba(159, 112, 42, 0.15);
+    color: var(--gold);
+}
+.custom-select-option.selected {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 600;
+}
+.hidden-select {
+    display: none !important;
 }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 .btn-submit { margin-top: 1rem; width: 100%; padding: 1.2rem; background: var(--gold); color: var(--black); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; transition: all 0.4s ease; display: flex; align-items: center; justify-content: center; gap: 1rem; }
@@ -287,7 +474,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .gallery-item:nth-child(5) img { aspect-ratio: 4/3; }
 .gallery-overlay { opacity: 1; }
 .testimonials { padding: 4rem 1.5rem; }
-.testimonial-slider { min-height: 280px; }
+.testimonial-slider { height: 340px !important; }
 .testimonial-quote { font-size: 1.15rem; }
 .booking { padding: 4rem 1.5rem; }
 .booking-image { height: 280px; }
@@ -720,49 +907,63 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
 <span class="section-tag-text">Visite a Bier &amp; Barba</span>
 </div>
 <h2 class="section-title reveal reveal-delay-1">AGENDE SEU <span class="italic">Horário</span></h2>
-<form class="booking-form reveal reveal-delay-2" id="bier-booking-form">
+<form class="booking-form reveal reveal-delay-2" id="bier-booking-form" autocomplete="off">
     <div class="form-row">
         <div class="form-group">
             <label>Nome</label>
-            <input id="booking-fname" placeholder="Seu nome" type="text" required/>
+            <input id="booking-fname" placeholder="Seu nome" type="text" autocomplete="off" spellcheck="false" required/>
         </div>
         <div class="form-group">
             <label>Sobrenome</label>
-            <input id="booking-lname" placeholder="Seu sobrenome" type="text" required/>
+            <input id="booking-lname" placeholder="Seu sobrenome" type="text" autocomplete="off" spellcheck="false" required/>
         </div>
     </div>
     <div class="form-row">
         <div class="form-group">
             <label>E-mail</label>
-            <input id="booking-email" placeholder="seu@email.com" type="email" required/>
+            <input id="booking-email" placeholder="seu@email.com" type="email" autocomplete="off" spellcheck="false" required/>
         </div>
         <div class="form-group">
             <label>Telefone</label>
-            <input id="booking-phone" placeholder="(11) 99999-0000" type="tel" required/>
+            <input id="booking-phone" placeholder="(11) 99999-0000" type="tel" autocomplete="off" spellcheck="false" required/>
         </div>
     </div>
     <div class="form-group">
         <label>Selecione o Serviço</label>
-        <select id="booking-service" required>
+        <select id="booking-service" class="hidden-select" required>
             <option value="">Carregando serviços...</option>
         </select>
+        <div class="custom-select-wrapper" id="custom-select-service-wrapper">
+            <div class="custom-select-trigger" id="custom-select-service-trigger">Carregando serviços...</div>
+            <div class="custom-select-options" id="custom-select-service-options"></div>
+        </div>
     </div>
     <div class="form-group">
         <label>Selecione o Profissional</label>
-        <select id="booking-staff" required disabled>
+        <select id="booking-staff" class="hidden-select" required disabled>
             <option value="">Selecione primeiro o serviço...</option>
         </select>
+        <div class="custom-select-wrapper" id="custom-select-staff-wrapper">
+            <div class="custom-select-trigger disabled" id="custom-select-staff-trigger">Selecione primeiro o serviço...</div>
+            <div class="custom-select-options" id="custom-select-staff-options"></div>
+        </div>
     </div>
     <div class="form-row">
-        <div class="form-group">
+        <div class="form-group" style="position: relative;">
             <label>Data</label>
-            <input id="booking-date" type="date" required disabled/>
+            <input id="booking-date" type="text" placeholder="Selecione uma data..." readonly autocomplete="off" spellcheck="false" required disabled/>
+            <!-- Calendário Popover 100% Customizado -->
+            <div id="booking-calendar-popover" class="custom-calendar-popover"></div>
         </div>
         <div class="form-group">
             <label>Horário</label>
-            <select id="booking-time" required disabled>
+            <select id="booking-time" class="hidden-select" required disabled>
                 <option value="">Selecione o profissional e a data...</option>
             </select>
+            <div class="custom-select-wrapper" id="custom-select-time-wrapper">
+                <div class="custom-select-trigger disabled" id="custom-select-time-trigger">Selecione o profissional e a data...</div>
+                <div class="custom-select-options" id="custom-select-time-options"></div>
+            </div>
         </div>
     </div>
     
@@ -977,19 +1178,114 @@ statNumbers.forEach(el => statsObserver.observe(el));
     let staffList = [];
     let selectedService = null;
     let selectedStaff = null;
+    let selectedDateStr = '';
+    let viewDate = new Date();
     let turnstileToken = '';
     let turnstileRendered = false;
 
-    // Elementos DOM
+    // Elementos DOM Originais
     const form = document.getElementById('bier-booking-form');
     const serviceSelect = document.getElementById('booking-service');
     const staffSelect = document.getElementById('booking-staff');
     const dateInput = document.getElementById('booking-date');
+    const calendarPopover = document.getElementById('booking-calendar-popover');
     const timeSelect = document.getElementById('booking-time');
     const submitBtn = document.getElementById('booking-submit-btn');
     const messageDiv = document.getElementById('booking-message');
 
-    // Funções Auxiliares de Fuso Horário
+    // Elementos DOM Customizados (Selects)
+    const serviceWrapper = document.getElementById('custom-select-service-wrapper');
+    const serviceTrigger = document.getElementById('custom-select-service-trigger');
+    const serviceOptions = document.getElementById('custom-select-service-options');
+
+    const staffWrapper = document.getElementById('custom-select-staff-wrapper');
+    const staffTrigger = document.getElementById('custom-select-staff-trigger');
+    const staffOptions = document.getElementById('custom-select-staff-options');
+
+    const timeWrapper = document.getElementById('custom-select-time-wrapper');
+    const timeTrigger = document.getElementById('custom-select-time-trigger');
+    const timeOptions = document.getElementById('custom-select-time-options');
+
+    // Função de Controle de Fechamento de Menus
+    function closeAllDropdowns() {
+        document.querySelectorAll('.custom-select-wrapper').forEach(w => w.classList.remove('open'));
+    }
+
+    // Eventos para Abrir os Dropdowns Customizados
+    serviceTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (serviceTrigger.classList.contains('disabled')) return;
+        const isOpen = serviceWrapper.classList.contains('open');
+        closeAllDropdowns();
+        calendarPopover.classList.remove('active');
+        if (!isOpen) serviceWrapper.classList.add('open');
+    });
+
+    staffTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (staffTrigger.classList.contains('disabled')) return;
+        const isOpen = staffWrapper.classList.contains('open');
+        closeAllDropdowns();
+        calendarPopover.classList.remove('active');
+        if (!isOpen) staffWrapper.classList.add('open');
+    });
+
+    timeTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (timeTrigger.classList.contains('disabled')) return;
+        const isOpen = timeWrapper.classList.contains('open');
+        closeAllDropdowns();
+        calendarPopover.classList.remove('active');
+        if (!isOpen) timeWrapper.classList.add('open');
+    });
+
+    // Fecha ao clicar fora
+    document.addEventListener('click', () => {
+        closeAllDropdowns();
+        calendarPopover.classList.remove('active');
+    });
+
+    // Sincronizador de Select Nativo com UI Customizada
+    function updateCustomDropdown(selectEl, wrapperEl, triggerEl, optionsEl, placeholderDefault) {
+        optionsEl.innerHTML = '';
+        const options = Array.from(selectEl.options);
+        
+        if (selectEl.disabled) {
+            triggerEl.classList.add('disabled');
+            triggerEl.textContent = selectEl.options[0]?.textContent || placeholderDefault;
+            wrapperEl.classList.remove('open');
+            return;
+        }
+        
+        triggerEl.classList.remove('disabled');
+        const selectedOption = selectEl.options[selectEl.selectedIndex];
+        triggerEl.textContent = selectedOption && selectedOption.value !== "" ? selectedOption.textContent : placeholderDefault;
+        
+        options.forEach((opt, idx) => {
+            // Ignora placeholder do select nativo se tiver outras opções
+            if (idx === 0 && options.length > 1 && opt.value === "") return;
+            
+            const optDiv = document.createElement('div');
+            optDiv.className = 'custom-select-option';
+            if (opt.selected && opt.value !== "") optDiv.classList.add('selected');
+            optDiv.textContent = opt.textContent;
+            optDiv.dataset.value = opt.value;
+            
+            optDiv.addEventListener('click', (e) => {
+                e.stopPropagation();
+                selectEl.value = opt.value;
+                selectEl.dispatchEvent(new Event('change'));
+                triggerEl.textContent = opt.textContent;
+                wrapperEl.classList.remove('open');
+                
+                optionsEl.querySelectorAll('.custom-select-option').forEach(el => el.classList.remove('selected'));
+                optDiv.classList.add('selected');
+            });
+            
+            optionsEl.appendChild(optDiv);
+        });
+    }
+
     function getNowInTimezoneParts(tz) {
         const now = new Date();
         const formatter = new Intl.DateTimeFormat('en-US', {
@@ -1023,45 +1319,15 @@ statNumbers.forEach(el => statsObserver.observe(el));
         return new Date(local.getTime() + diff).toISOString();
     }
 
-    // Inicialização
+    // Inicialização da Conexão
     try {
         supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        
-        // Busca o Tenant
-        const { data: tenantData, error: tenantError } = await supabaseClient
-            .from('tenants')
-            .select('id, timezone')
-            .eq('slug', slug)
-            .single();
-            
-        if (tenantError || !tenantData) {
-            console.error("Erro ao carregar estabelecimento:", tenantError);
-            return;
-        }
-        
+        const { data: tenantData } = await supabaseClient.from('tenants').select('id, timezone').eq('slug', slug).single();
         TENANT_ID = tenantData.id;
         timezone = tenantData.timezone || 'America/Sao_Paulo';
-
-        // Restringe a data mínima no input para "hoje"
-        const nowParts = getNowInTimezoneParts(timezone);
-        dateInput.min = nowParts.date;
-
-        // Busca os Serviços
-        const { data: servicesData, error: servicesError } = await supabaseClient
-            .from('services')
-            .select('*')
-            .eq('tenant_id', TENANT_ID)
-            .eq('is_active', true)
-            .is('deleted_at', null);
-
-        if (servicesError) {
-            console.error("Erro ao carregar serviços:", servicesError);
-            return;
-        }
-
+        const { data: servicesData } = await supabaseClient.from('services').select('*').eq('tenant_id', TENANT_ID).eq('is_active', true).is('deleted_at', null);
         services = servicesData;
         
-        // Popula os Serviços
         serviceSelect.innerHTML = '<option value="">Escolha um serviço...</option>';
         services.forEach(svc => {
             const opt = document.createElement('option');
@@ -1069,267 +1335,206 @@ statNumbers.forEach(el => statsObserver.observe(el));
             opt.textContent = `${svc.name} - R$ ${svc.price.toFixed(2)} (${svc.duration_minutes} min)`;
             serviceSelect.appendChild(opt);
         });
-
-    } catch (e) {
-        console.error("Slotty Headless Error:", e);
+        
+        updateCustomDropdown(serviceSelect, serviceWrapper, serviceTrigger, serviceOptions, "Escolha um serviço...");
+    } catch (e) { 
+        console.error(e); 
+        serviceTrigger.textContent = "Erro ao carregar serviços";
     }
 
-    // Evento de Mudança de Serviço
+    // Eventos
     serviceSelect.addEventListener('change', async () => {
         const val = serviceSelect.value;
         selectedService = services.find(s => s.id === val) || null;
-        
-        // Reseta estados posteriores
         selectedStaff = null;
+        
         staffSelect.innerHTML = '<option value="">Selecione primeiro o serviço...</option>';
         staffSelect.disabled = true;
-        dateInput.value = '';
-        dateInput.disabled = true;
-        timeSelect.innerHTML = '<option value="">Selecione o profissional e a data...</option>';
-        timeSelect.disabled = true;
+        resetDateAndCalendar();
+        
+        updateCustomDropdown(serviceSelect, serviceWrapper, serviceTrigger, serviceOptions, "Escolha um serviço...");
+        updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, "Selecione primeiro o serviço...");
         
         if (selectedService) {
-            staffSelect.innerHTML = '<option value="">Buscando profissionais...</option>';
+            staffTrigger.textContent = "Buscando profissionais...";
             try {
-                // Busca os profissionais vinculados a este serviço
-                const { data: staffData, error: staffError } = await supabaseClient
-                    .from('staff_services')
-                    .select(`staff:staff_id ( id, name, is_active, deleted_at )`)
-                    .eq('service_id', selectedService.id)
-                    .eq('tenant_id', TENANT_ID);
-
-                if (staffError) throw staffError;
-
-                staffList = staffData
-                    .map(item => item.staff)
-                    .filter(s => s && s.is_active && !s.deleted_at);
-
-                if (staffList.length === 0) {
-                    staffSelect.innerHTML = '<option value="">Nenhum profissional disponível</option>';
-                } else {
-                    staffSelect.innerHTML = '<option value="">Escolha um profissional...</option>';
-                    staffList.forEach(stf => {
-                        const opt = document.createElement('option');
-                        opt.value = stf.id;
-                        opt.textContent = stf.name;
-                        staffSelect.appendChild(opt);
-                    });
-                    staffSelect.disabled = false;
-                }
-            } catch (e) {
-                console.error("Erro ao buscar equipe:", e);
-                staffSelect.innerHTML = '<option value="">Erro ao carregar equipe</option>';
+                const { data: staffData } = await supabaseClient.from('staff_services').select(`staff:staff_id ( id, name, is_active, deleted_at )`).eq('service_id', selectedService.id).eq('tenant_id', TENANT_ID);
+                staffList = staffData.map(item => item.staff).filter(s => s && s.is_active && !s.deleted_at);
+                
+                staffSelect.innerHTML = staffList.length ? '<option value="">Escolha um profissional...</option>' : '<option value="">Nenhum profissional disponível</option>';
+                staffList.forEach(stf => {
+                    const opt = document.createElement('option');
+                    opt.value = stf.id;
+                    opt.textContent = stf.name;
+                    staffSelect.appendChild(opt);
+                });
+                staffSelect.disabled = !staffList.length;
+            } catch (e) { 
+                console.error(e); 
+            } finally {
+                updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, "Escolha um profissional...");
             }
         }
     });
 
-    // Evento de Mudança de Profissional
     staffSelect.addEventListener('change', () => {
         const val = staffSelect.value;
         selectedStaff = staffList.find(s => s.id === val) || null;
+        resetDateAndCalendar();
         
-        // Reseta estados posteriores
-        dateInput.value = '';
-        dateInput.disabled = !selectedStaff;
-        timeSelect.innerHTML = '<option value="">Selecione o profissional e a data...</option>';
-        timeSelect.disabled = true;
-    });
-
-    // Evento de Mudança de Data
-    dateInput.addEventListener('change', async () => {
-        timeSelect.innerHTML = '<option value="">Selecione o profissional e a data...</option>';
-        timeSelect.disabled = true;
+        updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, "Escolha um profissional...");
         
-        if (selectedService && selectedStaff && dateInput.value) {
-            await updateAvailableTimes();
+        if (selectedStaff) {
+            dateInput.disabled = false;
+            dateInput.placeholder = 'Escolha uma data...';
         }
     });
 
-    // Buscar horários livres
-    async function updateAvailableTimes() {
-        if (!selectedService || !selectedStaff || !dateInput.value) return;
-
-        timeSelect.innerHTML = '<option value="">Buscando horários disponíveis...</option>';
+    function resetDateAndCalendar() {
+        selectedDateStr = '';
+        dateInput.value = '';
+        dateInput.disabled = true;
+        dateInput.placeholder = 'Selecione o profissional primeiro...';
+        calendarPopover.classList.remove('active');
+        
+        timeSelect.innerHTML = '<option value="">Selecione o profissional e a data...</option>';
         timeSelect.disabled = true;
+        
+        updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, "Selecione o profissional e a data...");
+    }
 
+    dateInput.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (dateInput.disabled) return;
+        closeAllDropdowns();
+        calendarPopover.classList.toggle('active');
+        if (calendarPopover.classList.contains('active')) renderCustomCalendar();
+    });
+
+    calendarPopover.addEventListener('click', (e) => e.stopPropagation());
+
+    function renderCustomCalendar() {
+        const month = viewDate.getMonth(), year = viewDate.getFullYear();
+        const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const nowParts = getNowInTimezoneParts(timezone);
+        const todayStr = nowParts.date;
+
+        calendarPopover.innerHTML = `
+            <div class="custom-calendar-header">
+                <button type="button" class="custom-calendar-nav-btn" id="cust-cal-prev">&lt;</button>
+                <h4>${monthNames[month]} ${year}</h4>
+                <button type="button" class="custom-calendar-nav-btn" id="cust-cal-next">&gt;</button>
+            </div>
+            <div class="custom-calendar-grid">
+                <div class="custom-calendar-day-label">Dom</div><div class="custom-calendar-day-label">Seg</div><div class="custom-calendar-day-label">Ter</div><div class="custom-calendar-day-label">Qua</div><div class="custom-calendar-day-label">Qui</div><div class="custom-calendar-day-label">Sex</div><div class="custom-calendar-day-label">Sáb</div>
+                ${Array(firstDay).fill('<div class="custom-calendar-day disabled"></div>').join('')}
+                ${Array.from({length: daysInMonth}, (_, i) => {
+                    const day = i + 1;
+                    const dStr = `${year}-${(month+1).toString().padStart(2,'0')}-${day.toString().padStart(2,'0')}`;
+                    return `<div class="custom-calendar-day ${dStr < todayStr ? 'disabled' : ''} ${dStr === todayStr ? 'today' : ''} ${dStr === selectedDateStr ? 'selected' : ''}" data-date="${dStr}">${day}</div>`;
+                }).join('')}
+            </div>
+        `;
+
+        document.getElementById('cust-cal-prev').onclick = (e) => { e.stopPropagation(); viewDate.setMonth(month - 1); renderCustomCalendar(); };
+        document.getElementById('cust-cal-next').onclick = (e) => { e.stopPropagation(); viewDate.setMonth(month + 1); renderCustomCalendar(); };
+        calendarPopover.querySelectorAll('.custom-calendar-day:not(.disabled)').forEach(dayDiv => {
+            dayDiv.onclick = async (e) => { e.stopPropagation(); await selectCustomDay(dayDiv.getAttribute('data-date')); };
+        });
+    }
+
+    async function selectCustomDay(dStr) {
+        selectedDateStr = dStr;
+        calendarPopover.classList.remove('active');
+        const parts = dStr.split('-');
+        dateInput.value = `${parts[2]}/${parts[1]}/${parts[0]}`;
+        timeSelect.innerHTML = '<option value="">Buscando horários...</option>';
+        timeSelect.disabled = true;
+        
+        updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, "Buscando horários...");
+        
+        await updateAvailableTimes();
+    }
+
+    async function updateAvailableTimes() {
+        if (!selectedService || !selectedStaff || !selectedDateStr) return;
         try {
-            const dateStr = dateInput.value;
-            const dateObj = new Date(`${dateStr}T00:00:00`);
-            const dayOfWeek = dateObj.getDay();
-            const duration = selectedService.duration_minutes;
-
-            // Busca expediente, horário do profissional e consultas
+            const dateObj = new Date(`${selectedDateStr}T00:00:00`);
             const [bhRes, shRes, appRes] = await Promise.all([
-                supabaseClient.from('business_hours').select('*').eq('tenant_id', TENANT_ID).eq('day_of_week', dayOfWeek).single(),
-                supabaseClient.from('staff_working_hours').select('*').eq('tenant_id', TENANT_ID).eq('staff_id', selectedStaff.id).eq('day_of_week', dayOfWeek).maybeSingle(),
-                supabaseClient.from('appointments').select('start_time, end_time, status').eq('tenant_id', TENANT_ID).eq('staff_id', selectedStaff.id).gte('start_time', `${dateStr}T00:00:00`).lte('start_time', `${dateStr}T23:59:59`).is('deleted_at', null)
+                supabaseClient.from('business_hours').select('*').eq('tenant_id', TENANT_ID).eq('day_of_week', dateObj.getDay()).single(),
+                supabaseClient.from('staff_working_hours').select('*').eq('tenant_id', TENANT_ID).eq('staff_id', selectedStaff.id).eq('day_of_week', dateObj.getDay()).maybeSingle(),
+                supabaseClient.from('appointments').select('start_time, end_time, status').eq('tenant_id', TENANT_ID).eq('staff_id', selectedStaff.id).gte('start_time', `${selectedDateStr}T00:00:00`).lte('start_time', `${selectedDateStr}T23:59:59`).is('deleted_at', null)
             ]);
-
-            const bh = bhRes.data;
-            const sh = shRes.data;
-            const appointments = (appRes.data || []).filter(app => app.status !== 'cancelled');
-
-            if (!bh || bh.is_closed) {
-                timeSelect.innerHTML = '<option value="">Barbearia fechada neste dia</option>';
-                return;
-            }
-            if (sh && sh.is_closed) {
-                timeSelect.innerHTML = '<option value="">Profissional de folga neste dia</option>';
-                return;
-            }
-
-            let openTime = bh.open_time || '09:00';
-            let closeTime = bh.close_time || '18:00';
-            if (sh) {
-                if (sh.open_time > openTime) openTime = sh.open_time;
-                if (sh.close_time < closeTime) closeTime = sh.close_time;
-            }
-
-            const nowParts = getNowInTimezoneParts(timezone);
-            const isToday = dateStr === nowParts.date;
-            const currentTimeStr = nowParts.time;
-
+            const bh = bhRes.data, sh = shRes.data, appointments = (appRes.data || []).filter(app => app.status !== 'cancelled');
+            let openTime = bh.open_time || '09:00', closeTime = bh.close_time || '18:00';
+            if (sh) { if (sh.open_time > openTime) openTime = sh.open_time; if (sh.close_time < closeTime) closeTime = sh.close_time; }
             const slots = [];
-            let current = new Date(`${dateStr}T${openTime}`);
-            const endLimit = new Date(`${dateStr}T${closeTime}`);
-
-            while (current < endLimit) {
+            let current = new Date(`${selectedDateStr}T${openTime}`);
+            while (current < new Date(`${selectedDateStr}T${closeTime}`)) {
                 const sStart = current.toTimeString().substring(0, 5);
-                const sEnd = new Date(current.getTime() + duration * 60000);
-                const sEndStr = sEnd.toTimeString().substring(0, 5);
-
-                if (sEnd <= endLimit) {
-                    // Pula horários que já passaram
-                    if (isToday && sStart <= currentTimeStr) {
-                        current = new Date(current.getTime() + 30 * 60000);
-                        continue;
-                    }
-
-                    const isBusy = appointments.some(app => {
-                        const aStart = new Date(app.start_time).toTimeString().substring(0, 5);
-                        const aEnd = new Date(app.end_time).toTimeString().substring(0, 5);
-                        return (sStart < aEnd && sEndStr > aStart);
-                    });
-
-                    const isBreak = [...(bh.breaks || []), ...(sh?.breaks || [])].some(brk => (sStart < brk.end.substring(0, 5) && sEndStr > brk.start.substring(0, 5)));
-
-                    if (!isBusy && !isBreak) slots.push(sStart);
-                }
+                const sEndStr = new Date(current.getTime() + selectedService.duration_minutes * 60000).toTimeString().substring(0, 5);
+                const isBusy = appointments.some(app => {
+                    const aStart = new Date(app.start_time).toTimeString().substring(0, 5);
+                    const aEnd = new Date(app.end_time).toTimeString().substring(0, 5);
+                    return (sStart < aEnd && sEndStr > aStart);
+                });
+                if (!isBusy) slots.push(sStart);
                 current = new Date(current.getTime() + 30 * 60000);
             }
-
-            timeSelect.innerHTML = '';
-            if (slots.length === 0) {
-                timeSelect.innerHTML = '<option value="">Nenhum horário livre neste dia</option>';
-            } else {
-                timeSelect.innerHTML = '<option value="">Escolha um horário...</option>';
-                slots.forEach(slot => {
-                    const opt = document.createElement('option');
-                    opt.value = slot;
-                    opt.textContent = slot;
-                    timeSelect.appendChild(opt);
-                });
-                timeSelect.disabled = false;
-            }
-
-            // Renderiza o Turnstile de segurança (se ainda não renderizado)
+            
+            timeSelect.innerHTML = slots.length ? '<option value="">Escolha um horário...</option>' + slots.map(s => `<option value="${s}">${s}</option>`).join('') : '<option value="">Sem horários livres</option>';
+            timeSelect.disabled = !slots.length;
+            
+            updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, "Escolha um horário...");
+            
             if (window.turnstile && !turnstileRendered) {
-                const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-                const sitekey = isLocal ? '1x00000000000000000000AA' : '0x4AAAAAADQxpMsRW9zFdvyn';
-
-                window.turnstile.render('#cf-turnstile-container', {
-                    sitekey: sitekey,
-                    callback: function(token) {
-                        turnstileToken = token;
-                    },
-                    'error-callback': function() {
-                        turnstileToken = '';
-                    },
-                    'expired-callback': function() {
-                        turnstileToken = '';
-                    }
-                });
+                window.turnstile.render('#cf-turnstile-container', { sitekey: '0x4AAAAAADQxpMsRW9zFdvyn', callback: (token) => turnstileToken = token });
                 turnstileRendered = true;
             }
-
-        } catch (e) {
-            console.error("Erro ao buscar horários:", e);
-            timeSelect.innerHTML = '<option value="">Erro ao buscar horários</option>';
+        } catch (e) { 
+            console.error(e); 
+            timeTrigger.textContent = "Erro ao carregar horários";
         }
     }
 
-    // Submissão do Formulário
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
-
-        const fname = document.getElementById('booking-fname').value.trim();
-        const lname = document.getElementById('booking-lname').value.trim();
-        const email = document.getElementById('booking-email').value.trim();
-        const phone = document.getElementById('booking-phone').value.trim();
-        const dateVal = dateInput.value;
-        const timeVal = timeSelect.value;
-
-        if (!selectedService || !selectedStaff || !dateVal || !timeVal) {
-            alert("Por favor, preencha todos os campos do formulário.");
-            return;
-        }
-
-        if (!turnstileToken) {
-            alert("Por favor, resolva a validação de segurança do Cloudflare Turnstile antes de confirmar.");
-            return;
-        }
-
+        
         messageDiv.style.color = 'var(--white)';
-        messageDiv.innerHTML = 'Enviando sua reserva...';
+        messageDiv.innerHTML = 'Processando agendamento...';
         submitBtn.disabled = true;
 
+        const startISO = convertToISOInTimezone(selectedDateStr, timeSelect.value, timezone);
+        const endISO = new Date(new Date(startISO).getTime() + selectedService.duration_minutes * 60000).toISOString();
         try {
-            const startISO = convertToISOInTimezone(dateVal, timeVal, timezone);
-            const startDate = new Date(startISO);
-            const endDate = new Date(startDate.getTime() + selectedService.duration_minutes * 60000);
-            const endISO = endDate.toISOString();
-
             const response = await fetch(`${SUPABASE_URL}/functions/v1/submit-booking`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-                },
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` },
                 body: JSON.stringify({
-                    tenant_slug: slug,
-                    staff_id: selectedStaff.id,
-                    date: dateVal,
-                    start_time: startISO,
-                    end_time: endISO,
-                    service_ids: [selectedService.id],
-                    customer_name: `${fname} ${lname}`,
-                    customer_email: email,
-                    customer_phone: phone,
-                    turnstile_token: turnstileToken
+                    tenant_slug: slug, staff_id: selectedStaff.id, date: selectedDateStr, start_time: startISO, end_time: endISO, service_ids: [selectedService.id],
+                    customer_name: `${document.getElementById('booking-fname').value} ${document.getElementById('booking-lname').value}`,
+                    customer_email: document.getElementById('booking-email').value, customer_phone: document.getElementById('booking-phone').value, turnstile_token: turnstileToken
                 })
             });
-
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error || 'Erro ao agendar horário');
-
-            messageDiv.style.color = '#a3cf9a';
-            messageDiv.innerHTML = '✓ Reservado! Seu agendamento foi salvo com sucesso.';
-            form.reset();
-            if (window.turnstile) window.turnstile.reset();
-            turnstileToken = '';
+            if (!response.ok) throw new Error("Erro ao agendar");
             
-            // Reseta seleções posteriores
+            messageDiv.style.color = '#a3cf9a';
+            messageDiv.innerHTML = '✓ Reservado com sucesso!';
+            form.reset(); 
+            resetDateAndCalendar();
+            
+            // Reseta seleções e gatilhos customizados
             selectedService = null;
             selectedStaff = null;
-            staffSelect.innerHTML = '<option value="">Selecione primeiro o serviço...</option>';
-            staffSelect.disabled = true;
-            dateInput.disabled = true;
-            timeSelect.innerHTML = '<option value="">Selecione o profissional e a data...</option>';
-            timeSelect.disabled = true;
-
-        } catch (err) {
+            updateCustomDropdown(serviceSelect, serviceWrapper, serviceTrigger, serviceOptions, "Escolha um serviço...");
+            updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, "Selecione primeiro o serviço...");
+            if (window.turnstile) window.turnstile.reset();
+            turnstileToken = '';
+        } catch (err) { 
             messageDiv.style.color = '#ff6b6b';
-            messageDiv.innerHTML = err.message;
+            messageDiv.innerHTML = err.message; 
         } finally {
             submitBtn.disabled = false;
         }
