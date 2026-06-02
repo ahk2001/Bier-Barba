@@ -118,7 +118,7 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
 .services-header .section-title { margin-bottom: 0; }
 .services-header-right { text-align: right; max-width: 350px; }
 .services-header-right p { font-size: 0.9rem; line-height: 1.8; color: var(--gray-light); }
-.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(159,112,42,0.1); }
+.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(159,112,42,0.1); }
 .service-card { background: var(--black); padding: 3rem 2rem; position: relative; overflow: hidden; transition: all 0.5s var(--ease-out-expo); cursor: pointer; }
 .service-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(159,112,42,0.08) 0%, transparent 50%); opacity: 0; transition: opacity 0.5s ease; }
 .service-card:hover::before { opacity: 1; }
@@ -794,6 +794,12 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
 <h3 class="service-name">COMBO BIER &amp; BARBA</h3>
 <p class="service-desc">Corte + barba + degustação especial de cerveja artesanal. A experiência completa para quem valoriza estilo e bons momentos.</p>
 </div>
+<div class="service-card reveal reveal-delay-3">
+<svg aria-hidden="true" class="iconify service-icon" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a5 5 0 0 0-5 5v3a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5zm3 8a3 3 0 0 1-6 0V7a3 3 0 0 1 6 0zm-3 4c-3.87 0-7 2.13-7 4.75V20h14v-1.25c0-2.62-3.13-4.75-7-4.75zm-5 4.19c.6-1.11 2.53-1.94 5-1.94s4.4 1.13 5 1.94H7z" fill="currentColor"></path></svg>
+<svg aria-hidden="true" class="iconify service-arrow" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6m0 0H9m9 0v9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+<h3 class="service-name">LIMPEZA FACIAL</h3>
+<p class="service-desc">Limpeza facial profunda com produtos de alta qualidade para revitalizar e cuidar da saúde da sua pele.</p>
+</div>
 </div>
 </section>
 <!-- CTA Intermediário -->
@@ -1021,7 +1027,7 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
 </div>
 <div class="footer-contact-item">
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><mask id="footerClock"><g fill="none"><path d="M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2s10 4.477 10 10" fill="#fff"></path><path clip-rule="evenodd" d="M12 7.25a.75.75 0 0 1 .75.75v3.69l2.28 2.28a.75.75 0 1 1-1.06 1.06l-2.5-2.5a.75.75 0 0 1-.22-.53V8a.75.75 0 0 1 .75-.75" fill="#000" fill-rule="evenodd"></path></g></mask></defs><path d="M0 0h24v24H0z" fill="currentColor" mask="url(#footerClock)"></path></svg>
-<p>Seg-Sex: 9h - 20h<br/>Sáb: 9h - 18h<br/>Dom: 10h - 16h</p>
+<p>Seg-Sáb: 9h - 18h<br/>Dom: Fechado</p>
 </div>
 </div>
 </div>
@@ -1468,19 +1474,41 @@ statNumbers.forEach(el => statsObserver.observe(el));
                 supabaseClient.from('appointments').select('start_time, end_time, status').eq('tenant_id', TENANT_ID).eq('staff_id', selectedStaff.id).gte('start_time', `${selectedDateStr}T00:00:00`).lte('start_time', `${selectedDateStr}T23:59:59`).is('deleted_at', null)
             ]);
             const bh = bhRes.data, sh = shRes.data, appointments = (appRes.data || []).filter(app => app.status !== 'cancelled');
+            
+            if (!bh || bh.is_closed) {
+                timeSelect.innerHTML = '<option value="">Estabelecimento fechado neste dia</option>';
+                timeSelect.disabled = true;
+                updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, "Estabelecimento fechado neste dia");
+                return;
+            }
+            if (sh && sh.is_closed) {
+                timeSelect.innerHTML = `<option value="">${selectedStaff.name} não atende neste dia</option>`;
+                timeSelect.disabled = true;
+                updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, `${selectedStaff.name} não atende neste dia`);
+                return;
+            }
+            
             let openTime = bh.open_time || '09:00', closeTime = bh.close_time || '18:00';
             if (sh) { if (sh.open_time > openTime) openTime = sh.open_time; if (sh.close_time < closeTime) closeTime = sh.close_time; }
             const slots = [];
             let current = new Date(`${selectedDateStr}T${openTime}`);
+            const nowParts = getNowInTimezoneParts(timezone);
+            const todayStr = nowParts.date;
+            const currentTimeStr = nowParts.time;
+
             while (current < new Date(`${selectedDateStr}T${closeTime}`)) {
                 const sStart = current.toTimeString().substring(0, 5);
                 const sEndStr = new Date(current.getTime() + selectedService.duration_minutes * 60000).toTimeString().substring(0, 5);
+                
+                // Se a data selecionada for hoje, ignora horários que já passaram
+                const isPast = (selectedDateStr === todayStr && sStart <= currentTimeStr);
+
                 const isBusy = appointments.some(app => {
                     const aStart = new Date(app.start_time).toTimeString().substring(0, 5);
                     const aEnd = new Date(app.end_time).toTimeString().substring(0, 5);
                     return (sStart < aEnd && sEndStr > aStart);
                 });
-                if (!isBusy) slots.push(sStart);
+                if (!isBusy && !isPast) slots.push(sStart);
                 current = new Date(current.getTime() + 30 * 60000);
             }
             
