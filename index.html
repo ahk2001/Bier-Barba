@@ -592,10 +592,263 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
     50% { transform: scale(1); opacity: 1; filter: drop-shadow(0px 0px 8px rgba(159, 112, 42, 0.15)); }
     100% { transform: scale(0.98); opacity: 0.8; }
 }
+}
 #preloader.fade-out {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+}
+
+/* =========================================
+   ESTILOS DO MODAL DE AGENDAMENTOS (PREMIUM)
+   ========================================= */
+.appointments-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out-expo);
+}
+.appointments-modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+.appointments-modal-box {
+    background: radial-gradient(circle at center, #1c1a18 0%, #0c0b0a 100%);
+    border: 1px solid rgba(159, 112, 42, 0.3);
+    border-radius: 0;
+    width: 90%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 2.5rem;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+    transform: scale(0.9);
+    transition: transform 0.4s var(--ease-out-expo);
+}
+.appointments-modal-overlay.active .appointments-modal-box {
+    transform: scale(1);
+}
+.appointments-modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: transparent;
+    border: none;
+    color: var(--gray);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.appointments-modal-close:hover {
+    color: var(--gold);
+}
+.appointments-modal-title {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+.appointments-modal-desc {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.manage-search-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+.manage-search-row input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(159, 112, 42, 0.2);
+    color: var(--white);
+    padding: 0.85rem 1rem;
+    font-family: var(--sans);
+    outline: none;
+    font-size: 0.9rem;
+    transition: border-color 0.3s;
+}
+.manage-search-row input:focus {
+    border-color: var(--gold);
+}
+.manage-search-btn {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 0 1.5rem;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.manage-search-btn:hover {
+    background: var(--gold-dark);
+}
+.manage-search-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Listagem */
+.appt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.appt-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(159, 112, 42, 0.15);
+    padding: 1.25rem;
+    transition: all 0.3s;
+}
+.appt-card:hover {
+    background: rgba(159, 112, 42, 0.02);
+    border-color: var(--gold);
+}
+.appt-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+}
+.appt-card-service {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+}
+.appt-card-status {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.6rem;
+}
+.appt-card-status.pending {
+    background: rgba(227, 176, 75, 0.12);
+    color: #e3b04b;
+}
+.appt-card-status.confirmed {
+    background: rgba(163, 207, 154, 0.12);
+    color: #a3cf9a;
+}
+.appt-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--gray-light);
+    margin-bottom: 1rem;
+}
+.appt-card-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.appt-card-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+.appt-action-btn {
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.appt-action-btn.edit {
+    background: rgba(159, 112, 42, 0.12);
+    color: var(--gold);
+    border: 1px solid rgba(159, 112, 42, 0.2);
+}
+.appt-action-btn.edit:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+.appt-action-btn.cancel {
+    background: rgba(255, 107, 107, 0.1);
+    color: #ff6b6b;
+    border: 1px solid rgba(255, 107, 107, 0.2);
+}
+.appt-action-btn.cancel:hover {
+    background: #ff6b6b;
+    color: var(--white);
+}
+
+/* Edit Overlay */
+.appt-edit-overlay {
+    display: none;
+    flex-direction: column;
+    animation: fadeIn 0.4s ease-out;
+}
+.appt-edit-overlay.active {
+    display: flex;
+}
+
+/* Para o calendário dentro do modal de edição */
+.modal-calendar-container {
+    background: rgba(10, 10, 10, 0.5);
+    border: 1px solid rgba(159, 112, 42, 0.2);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Slots Grid e Botões */
+.edit-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+.edit-slot-btn {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(159, 112, 42, 0.2);
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: var(--sans);
+    color: var(--white);
+    transition: all 0.2s;
+}
+.edit-slot-btn:hover:not(.disabled) {
+    border-color: var(--gold);
+    background: rgba(159,112,42,0.1);
+}
+.edit-slot-btn.selected {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+    font-weight: 700;
+}
+.edit-slot-btn.disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
 }
 </style>
 </head>
@@ -980,6 +1233,11 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
         <span>Reservar Agora</span>
         <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
     </button>
+    <div style="text-align: center; margin-top: 0.75rem;">
+        <button type="button" id="btn-view-appointments" style="background: transparent; border: none; color: var(--gold); font-size: 0.75rem; cursor: pointer; text-decoration: none; letter-spacing: 0.15em; text-transform: uppercase; font-family: var(--sans); font-weight: 600; padding: 0.5rem; transition: color 0.3s;" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--gold)'">
+            Meus Agendamentos
+        </button>
+    </div>
     <div id="booking-message" style="margin-top: 1rem; text-align: center; font-weight: 600; font-size: 0.9rem;"></div>
 </form>
 </div>
@@ -1167,6 +1425,52 @@ statNumbers.forEach(el => statsObserver.observe(el));
         percentageText.innerText = `${progress.toString().padStart(2, '0')}%`;
     }, 120);
 </script>
+<!-- Modal de Agendamentos Realizados -->
+<div id="appointments-modal" class="appointments-modal-overlay">
+    <div class="appointments-modal-box">
+        <button type="button" class="appointments-modal-close" id="appointments-modal-close">&times;</button>
+        
+        <!-- Tela de Busca e Listagem -->
+        <div id="modal-view-search">
+            <h3 class="appointments-modal-title">Meus Agendamentos</h3>
+            <p class="appointments-modal-desc">Consulte, altere ou cancele seus agendamentos futuros.</p>
+            
+            <div class="manage-search-row">
+                <input type="email" id="modal-search-email" placeholder="Digite seu e-mail cadastrado" autocomplete="off" spellcheck="false">
+                <button type="button" class="manage-search-btn" id="modal-search-btn">Buscar</button>
+            </div>
+            
+            <div id="modal-search-results" class="appt-list">
+                <!-- Os cards de agendamento serão inseridos aqui -->
+            </div>
+        </div>
+
+        <!-- Tela de Edição (Rescheduling) -->
+        <div id="modal-view-edit" class="appt-edit-overlay">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                <button type="button" class="custom-calendar-nav-btn" id="modal-edit-back-btn" style="width: 32px; height: 32px; padding: 0;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <h3 class="appointments-modal-title" style="margin: 0; font-size: 1.25rem;">Alterar Data e Hora</h3>
+            </div>
+            
+            <div id="modal-edit-calendar" class="modal-calendar-container"></div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-size: 0.65rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Horários Disponíveis</label>
+                <div id="modal-edit-slots" class="edit-slots-grid"></div>
+            </div>
+            
+            <div style="display: flex; gap: 0.75rem;">
+                <button type="button" class="appt-action-btn edit" id="modal-edit-cancel-btn" style="flex: 1; text-align: center; justify-content: center;">Voltar</button>
+                <button type="button" class="manage-search-btn" id="modal-edit-save-btn" style="flex: 1; text-align: center; justify-content: center;" disabled>Salvar Alteração</button>
+            </div>
+            
+            <div id="modal-edit-feedback" style="margin-top: 1rem; text-align: center; font-size: 0.9rem; font-weight: 600;"></div>
+        </div>
+    </div>
+</div>
+
 <!-- Supabase JS & Cloudflare Turnstile integration -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -1576,6 +1880,450 @@ statNumbers.forEach(el => statsObserver.observe(el));
             submitBtn.disabled = false;
         }
     });
+
+    // ========================================================
+    // LÓGICA DO MODAL DE AGENDAMENTOS REALIZADOS (HEADLESS)
+    // ========================================================
+    function escapeHTML(str) {
+        if (!str) return '';
+        return str.toString()
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    // Elementos DOM do Modal
+    const viewApptsBtn = document.getElementById('btn-view-appointments');
+    const apptsModal = document.getElementById('appointments-modal');
+    const apptsModalClose = document.getElementById('appointments-modal-close');
+    const modalViewSearch = document.getElementById('modal-view-search');
+    const modalViewEdit = document.getElementById('modal-view-edit');
+    const searchEmailInput = document.getElementById('modal-search-email');
+    const searchBtn = document.getElementById('modal-search-btn');
+    const searchResultsDiv = document.getElementById('modal-search-results');
+
+    // Elementos DOM do Calendário e Slots de Edição
+    const editCalendarMount = document.getElementById('modal-edit-calendar');
+    const editSlotsGrid = document.getElementById('modal-edit-slots');
+    const editBackBtn = document.getElementById('modal-edit-back-btn');
+    const editCancelBtn = document.getElementById('modal-edit-cancel-btn');
+    const editSaveBtn = document.getElementById('modal-edit-save-btn');
+    const editFeedback = document.getElementById('modal-edit-feedback');
+
+    // Estado da Edição
+    const modalEditState = {
+        appointmentId: null,
+        staffId: null,
+        serviceDuration: 30,
+        serviceIds: [],
+        date: '',
+        slot: '',
+        viewDate: new Date()
+    };
+
+    // Abertura e Fechamento do Modal
+    if (viewApptsBtn) {
+        viewApptsBtn.addEventListener('click', () => {
+            apptsModal.classList.add('active');
+            modalViewSearch.style.display = 'block';
+            modalViewEdit.classList.remove('active');
+            searchResultsDiv.innerHTML = '';
+            searchEmailInput.value = '';
+            searchBtn.disabled = false;
+        });
+    }
+
+    if (apptsModalClose) {
+        apptsModalClose.addEventListener('click', () => {
+            apptsModal.classList.remove('active');
+        });
+    }
+
+    apptsModal.addEventListener('click', (e) => {
+        if (e.target === apptsModal) {
+            apptsModal.classList.remove('active');
+        }
+    });
+
+    // Busca de Agendamentos por Email
+    async function searchAppointments() {
+        const email = searchEmailInput.value.trim().toLowerCase();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            searchResultsDiv.innerHTML = '<div style="text-align:center; padding:1.5rem; color:#ff6b6b; font-size:0.85rem;">Informe um e-mail válido.</div>';
+            return;
+        }
+
+        searchResultsDiv.innerHTML = '<div style="text-align:center; padding:2rem;"><div class="loading-spinner" style="border-color: rgba(159,112,42,0.2); border-top-color: var(--gold);"></div></div>';
+        searchBtn.disabled = true;
+
+        try {
+            const now = new Date().toISOString();
+            const { data, error } = await supabaseClient
+                .from('appointments')
+                .select('*, staff(name)')
+                .eq('tenant_id', TENANT_ID)
+                .eq('customer_email', email)
+                .is('deleted_at', null)
+                .neq('status', 'cancelled')
+                .gte('start_time', now)
+                .order('start_time', { ascending: true });
+
+            if (error) throw error;
+
+            if (!data || data.length === 0) {
+                searchResultsDiv.innerHTML = '<div style="text-align:center; padding:1.5rem; color:var(--gray); font-size:0.85rem;">Nenhum agendamento futuro encontrado para este e-mail.</div>';
+                return;
+            }
+
+            const ids = data.map(a => a.id);
+            const { data: appSvcs, error: svcError } = await supabaseClient
+                .from('appointment_services')
+                .select('appointment_id, service_id, services(name, duration_minutes)')
+                .in('appointment_id', ids);
+
+            if (svcError) throw svcError;
+
+            const svcMap = {};
+            if (appSvcs) {
+                appSvcs.forEach(as => {
+                    if (!svcMap[as.appointment_id]) svcMap[as.appointment_id] = [];
+                    svcMap[as.appointment_id].push({
+                        id: as.service_id,
+                        name: as.services?.name || 'Serviço',
+                        duration: as.services?.duration_minutes || 30
+                    });
+                });
+            }
+
+            searchResultsDiv.innerHTML = data.map(app => {
+                const svcs = svcMap[app.id] || [];
+                const svcNames = svcs.map(s => s.name).join(', ') || 'N/A';
+                const duration = svcs[0]?.duration || 30;
+                const staffName = app.staff?.name || 'N/A';
+
+                const dateObj = new Date(app.start_time);
+                const dateStr = dateObj.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: timezone });
+                const timeStr = dateObj.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: timezone });
+
+                const statusMap = { 'confirmed': 'Confirmado', 'pending': 'Pendente', 'cancelled': 'Cancelado' };
+                const displayStatus = statusMap[app.status] || app.status;
+                const statusClass = app.status === 'confirmed' ? 'confirmed' : 'pending';
+
+                const serviceIds = svcs.map(s => s.id);
+                const serviceIdsStr = JSON.stringify(serviceIds).replace(/"/g, '&quot;');
+
+                return `
+                <div class="appt-card" id="appt-card-${app.id}">
+                    <div class="appt-card-top">
+                        <span class="appt-card-service">${escapeHTML(svcNames)}</span>
+                        <span class="appt-card-status ${statusClass}">${displayStatus}</span>
+                    </div>
+                    <div class="appt-card-details">
+                        <div class="appt-card-detail">📅 ${dateStr}</div>
+                        <div class="appt-card-detail">🕐 ${timeStr}</div>
+                        <div class="appt-card-detail">👤 ${escapeHTML(staffName)}</div>
+                    </div>
+                    <div class="appt-card-actions">
+                        <button type="button" class="appt-action-btn edit" onclick="window._slottyModalEditAppt('${app.id}', '${app.staff_id}', ${duration}, '${serviceIdsStr}')">✏️ Editar</button>
+                        <button type="button" class="appt-action-btn cancel" onclick="window._slottyModalCancelAppt('${app.id}')">❌ Cancelar</button>
+                    </div>
+                </div>`;
+            }).join('');
+
+        } catch (err) {
+            console.error(err);
+            searchResultsDiv.innerHTML = `<div style="text-align:center; padding:1.5rem; color:#ff6b6b; font-size:0.85rem;">Erro ao buscar agendamentos: ${escapeHTML(err.message)}</div>`;
+        } finally {
+            searchBtn.disabled = false;
+        }
+    }
+
+    searchBtn.addEventListener('click', searchAppointments);
+    searchEmailInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            searchAppointments();
+        }
+    });
+
+    // Ações de Cancelamento e Edição Global
+    window._slottyModalCancelAppt = async function(id) {
+        if (!confirm("Tem certeza que deseja cancelar este agendamento? Esta ação não pode ser desfeita.")) return;
+        
+        const card = document.getElementById(`appt-card-${id}`);
+        const originalHtml = card.innerHTML;
+        card.innerHTML = '<div style="text-align:center; padding:1.5rem;"><div class="loading-spinner" style="border-color: rgba(159,112,42,0.2); border-top-color: var(--gold);"></div></div>';
+
+        try {
+            const email = searchEmailInput.value.trim().toLowerCase();
+            const response = await fetch(`${SUPABASE_URL}/functions/v1/manage-booking`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                },
+                body: JSON.stringify({
+                    action: 'cancel',
+                    appointment_id: id,
+                    tenant_slug: slug,
+                    customer_email: email
+                })
+            });
+
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Erro ao cancelar');
+
+            card.style.transition = 'all 0.4s ease';
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(10px)';
+            setTimeout(() => {
+                card.remove();
+                if (searchResultsDiv.querySelectorAll('.appt-card').length === 0) {
+                    searchResultsDiv.innerHTML = '<div style="text-align:center; padding:2rem; color:#a3cf9a; font-size:0.85rem;">✓ Todos os agendamentos foram cancelados.</div>';
+                }
+            }, 400);
+
+        } catch (err) {
+            alert("Erro ao cancelar: " + err.message);
+            card.innerHTML = originalHtml;
+        }
+    };
+
+    window._slottyModalEditAppt = function(id, staffId, duration, serviceIdsJson) {
+        modalEditState.appointmentId = id;
+        modalEditState.staffId = staffId;
+        modalEditState.serviceDuration = duration;
+        modalEditState.serviceIds = JSON.parse(serviceIdsJson);
+        modalEditState.date = '';
+        modalEditState.slot = '';
+        modalEditState.viewDate = new Date();
+
+        modalViewSearch.style.display = 'none';
+        modalViewEdit.classList.add('active');
+        editSaveBtn.disabled = true;
+        editFeedback.innerHTML = '';
+        
+        renderModalEditCalendar();
+        loadModalEditSlots();
+    };
+
+    function renderModalEditCalendar() {
+        const month = modalEditState.viewDate.getMonth();
+        const year = modalEditState.viewDate.getFullYear();
+        const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+        
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        const nowParts = getNowInTimezoneParts(timezone);
+        const todayStr = nowParts.date;
+
+        editCalendarMount.innerHTML = `
+            <div class="custom-calendar-header">
+                <h4 style="font-size: 1rem !important;">${monthNames[month]} ${year}</h4>
+                <div style="display: flex; gap: 6px;">
+                    <button type="button" class="custom-calendar-nav-btn" id="modal-edit-cal-prev" style="width: 26px; height: 26px; font-size: 0.8rem;" ${modalEditState.viewDate <= new Date(new Date().getFullYear(), new Date().getMonth(), 1) ? 'disabled' : ''}>&lt;</button>
+                    <button type="button" class="custom-calendar-nav-btn" id="modal-edit-cal-next" style="width: 26px; height: 26px; font-size: 0.8rem;">&gt;</button>
+                </div>
+            </div>
+            <div class="custom-calendar-grid">
+                <div class="custom-calendar-day-label">Dom</div><div class="custom-calendar-day-label">Seg</div><div class="custom-calendar-day-label">Ter</div><div class="custom-calendar-day-label">Qua</div><div class="custom-calendar-day-label">Qui</div><div class="custom-calendar-day-label">Sex</div><div class="custom-calendar-day-label">Sáb</div>
+                ${Array(firstDay).fill('<div class="custom-calendar-day disabled"></div>').join('')}
+                ${Array.from({length: daysInMonth}, (_, i) => {
+                    const day = i + 1;
+                    const dStr = `${year}-${(month+1).toString().padStart(2,'0')}-${day.toString().padStart(2,'0')}`;
+                    const isPast = dStr < todayStr;
+                    const isToday = dStr === todayStr;
+                    const isSelected = dStr === modalEditState.date;
+                    return `<div class="custom-calendar-day ${isPast ? 'disabled' : ''} ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" data-date="${dStr}">${day}</div>`;
+                }).join('')}
+            </div>
+        `;
+
+        document.getElementById('modal-edit-cal-prev').onclick = () => { modalEditState.viewDate.setMonth(month - 1); renderModalEditCalendar(); };
+        document.getElementById('modal-edit-cal-next').onclick = () => { modalEditState.viewDate.setMonth(month + 1); renderModalEditCalendar(); };
+
+        editCalendarMount.querySelectorAll('.custom-calendar-day:not(.disabled)').forEach(dayDiv => {
+            dayDiv.onclick = () => {
+                modalEditState.date = dayDiv.getAttribute('data-date');
+                modalEditState.slot = '';
+                renderModalEditCalendar();
+                loadModalEditSlots();
+                editSaveBtn.disabled = true;
+            };
+        });
+    }
+
+    async function loadModalEditSlots() {
+        if (!modalEditState.date || !modalEditState.staffId) {
+            editSlotsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 1.5rem; color: var(--gray); font-size: 0.8rem;">Selecione uma data no calendário</div>';
+            return;
+        }
+
+        editSlotsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 1.5rem;"><div class="loading-spinner" style="border-color: rgba(159,112,42,0.2); border-top-color: var(--gold);"></div></div>';
+
+        try {
+            const dateObj = new Date(`${modalEditState.date}T00:00:00`);
+            const dayOfWeek = dateObj.getDay();
+            const duration = modalEditState.serviceDuration;
+
+            let appQuery = supabaseClient.from('appointments').select('id, start_time, end_time, status')
+                .eq('tenant_id', TENANT_ID)
+                .eq('staff_id', modalEditState.staffId)
+                .gte('start_time', `${modalEditState.date}T00:00:00`)
+                .lte('start_time', `${modalEditState.date}T23:59:59`)
+                .is('deleted_at', null)
+                .neq('status', 'cancelled');
+
+            const [bhRes, shRes, appRes] = await Promise.all([
+                supabaseClient.from('business_hours').select('*').eq('tenant_id', TENANT_ID).eq('day_of_week', dayOfWeek).single(),
+                supabaseClient.from('staff_working_hours').select('*').eq('tenant_id', TENANT_ID).eq('staff_id', modalEditState.staffId).eq('day_of_week', dayOfWeek).maybeSingle(),
+                appQuery
+            ]);
+
+            const bh = bhRes.data;
+            const sh = shRes.data;
+            const appointments = (appRes.data || []).filter(a => String(a.id) !== String(modalEditState.appointmentId) && a.status !== 'cancelled');
+
+            if (!bh || bh.is_closed) {
+                editSlotsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 1rem; color: var(--gold); font-size: 0.8rem;">Estabelecimento fechado neste dia</div>';
+                return;
+            }
+            if (sh && sh.is_closed) {
+                editSlotsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 1rem; color: var(--gold); font-size: 0.8rem;">Profissional indisponível neste dia</div>';
+                return;
+            }
+
+            let openTime = bh.open_time || '09:00';
+            let closeTime = bh.close_time || '18:00';
+            if (sh) {
+                if (sh.open_time > openTime) openTime = sh.open_time;
+                if (sh.close_time < closeTime) closeTime = sh.close_time;
+            }
+
+            const nowParts = getNowInTimezoneParts(timezone);
+            const isToday = modalEditState.date === nowParts.date;
+            const currentTimeStr = nowParts.time;
+
+            const breaks = [
+                ...(bh.breaks || []),
+                ...(sh?.breaks || [])
+            ];
+
+            const slots = [];
+            let current = new Date(`${modalEditState.date}T${openTime}`);
+            const endLimit = new Date(`${modalEditState.date}T${closeTime}`);
+
+            while (current < endLimit) {
+                const sStart = current.toTimeString().substring(0, 5);
+                const sEnd = new Date(current.getTime() + duration * 60000);
+                const sEndStr = sEnd.toTimeString().substring(0, 5);
+
+                if (sEnd <= endLimit) {
+                    if (isToday && sStart <= currentTimeStr) {
+                        current = new Date(current.getTime() + 30 * 60000);
+                        continue;
+                    }
+
+                    const isBusy = appointments.some(app => {
+                        const aStart = new Date(app.start_time).toTimeString().substring(0, 5);
+                        const aEnd = new Date(app.end_time).toTimeString().substring(0, 5);
+                        return (sStart < aEnd && sEndStr > aStart);
+                    });
+
+                    const isBreak = breaks.some(brk => (sStart < brk.end.substring(0, 5) && sEndStr > brk.start.substring(0, 5)));
+
+                    if (!isBusy && !isBreak) slots.push(sStart);
+                }
+                current = new Date(current.getTime() + 30 * 60000);
+            }
+
+            editSlotsGrid.innerHTML = '';
+            if (slots.length === 0) {
+                editSlotsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 1rem; color: var(--gold); font-size: 0.8rem;">Sem horários livres para este dia</div>';
+                return;
+            }
+
+            slots.forEach(s => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `edit-slot-btn ${modalEditState.slot === s ? 'selected' : ''}`;
+                btn.textContent = s;
+                btn.onclick = () => {
+                    modalEditState.slot = s;
+                    editSlotsGrid.querySelectorAll('.edit-slot-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    editSaveBtn.disabled = false;
+                };
+                editSlotsGrid.appendChild(btn);
+            });
+
+        } catch (err) {
+            console.error(err);
+            editSlotsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 1rem; color: #ff6b6b; font-size: 0.8rem;">Erro ao carregar: ${err.message}</div>`;
+        }
+    }
+
+    async function saveEditedAppointment() {
+        if (!modalEditState.date || !modalEditState.slot || !modalEditState.appointmentId) return;
+
+        editFeedback.style.color = 'var(--white)';
+        editFeedback.innerHTML = '<div class="loading-spinner" style="border-color: rgba(159,112,42,0.2); border-top-color: var(--gold);"></div>';
+        editSaveBtn.disabled = true;
+
+        try {
+            const startISO = convertToISOInTimezone(modalEditState.date, modalEditState.slot, timezone);
+            const startDate = new Date(startISO);
+            const endDate = new Date(startDate.getTime() + modalEditState.serviceDuration * 60000);
+            const endISO = endDate.toISOString();
+
+            const email = searchEmailInput.value.trim().toLowerCase();
+
+            const response = await fetch(`${SUPABASE_URL}/functions/v1/manage-booking`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                },
+                body: JSON.stringify({
+                    action: 'reschedule',
+                    appointment_id: modalEditState.appointmentId,
+                    tenant_slug: slug,
+                    customer_email: email,
+                    start_time: startISO,
+                    end_time: endISO
+                })
+            });
+
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Erro ao alterar horário');
+
+            editFeedback.style.color = '#a3cf9a';
+            editFeedback.innerHTML = '✓ Horário atualizado com sucesso!';
+
+            setTimeout(() => {
+                modalViewEdit.classList.remove('active');
+                modalViewSearch.style.display = 'block';
+                searchAppointments();
+            }, 1500);
+
+        } catch (err) {
+            editFeedback.style.color = '#ff6b6b';
+            editFeedback.innerHTML = err.message;
+            editSaveBtn.disabled = false;
+        }
+    }
+
+    editSaveBtn.addEventListener('click', saveEditedAppointment);
+    
+    function goBackFromEdit() {
+        modalViewEdit.classList.remove('active');
+        modalViewSearch.style.display = 'block';
+    }
+    editBackBtn.addEventListener('click', goBackFromEdit);
+    editCancelBtn.addEventListener('click', goBackFromEdit);
 })();
 </script>
 </body></html>
