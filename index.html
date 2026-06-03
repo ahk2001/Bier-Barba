@@ -1496,6 +1496,12 @@ statNumbers.forEach(el => statsObserver.observe(el));
             const todayStr = nowParts.date;
             const currentTimeStr = nowParts.time;
 
+            // Unificar pausas do estabelecimento e do profissional
+            const breaks = [
+                ...(bh.breaks || []),
+                ...(sh?.breaks || [])
+            ];
+
             while (current < new Date(`${selectedDateStr}T${closeTime}`)) {
                 const sStart = current.toTimeString().substring(0, 5);
                 const sEndStr = new Date(current.getTime() + selectedService.duration_minutes * 60000).toTimeString().substring(0, 5);
@@ -1503,12 +1509,15 @@ statNumbers.forEach(el => statsObserver.observe(el));
                 // Se a data selecionada for hoje, ignora horários que já passaram
                 const isPast = (selectedDateStr === todayStr && sStart <= currentTimeStr);
 
+                // Checar se o slot conflita com alguma pausa
+                const isBreak = breaks.some(brk => (sStart < brk.end.substring(0, 5) && sEndStr > brk.start.substring(0, 5)));
+
                 const isBusy = appointments.some(app => {
                     const aStart = new Date(app.start_time).toTimeString().substring(0, 5);
                     const aEnd = new Date(app.end_time).toTimeString().substring(0, 5);
                     return (sStart < aEnd && sEndStr > aStart);
                 });
-                if (!isBusy && !isPast) slots.push(sStart);
+                if (!isBusy && !isPast && !isBreak) slots.push(sStart);
                 current = new Date(current.getTime() + 30 * 60000);
             }
             
