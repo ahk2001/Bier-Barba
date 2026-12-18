@@ -1,8 +1,8 @@
-<html class="preloading" lang="pt-BR"><head>
+<html class="preloading" lang="es"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Bier &amp; Barba | Barbearia Premium &amp; Cerveja Artesanal</title>
-<meta content="Bier &amp; Barba — Cortes impecáveis, barba alinhada e cerveja artesanal. Uma experiência única para quem valoriza estilo e bons momentos." name="description"/>
+<title>Bier &amp; Barba | Barbería Premium &amp; Cerveza Artesanal</title>
+<meta content="Bier &amp; Barba — Cortes impecables, barba alineada y cerveza artesanal. Una experiencia única para quienes valoran el estilo y los buenos momentos." name="description"/>
 <link rel="icon" type="image/png" href="favicon.png"/>
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -46,6 +46,11 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
 .nav-links a:hover::after { width: 100%; }
 .nav-cta { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; padding: 0.75rem 1.75rem; border: 1px solid var(--gold); color: var(--gold); transition: all 0.4s ease; }
 .nav-cta:hover { background: var(--gold); color: var(--black); }
+.nav-right { display: flex; align-items: center; gap: 1.25rem; }
+.lang-switcher { display: inline-flex; align-items: center; border: 1px solid rgba(159,112,42,0.35); background: rgba(10,10,10,0.65); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 0.2rem; gap: 0.15rem; }
+.lang-btn { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-light); padding: 0.35rem 0.6rem; transition: all 0.3s ease; line-height: 1; }
+.lang-btn:hover { color: var(--white); }
+.lang-btn.active { background: var(--gold); color: var(--black); }
 .nav-hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 1001; }
 .nav-hamburger span { display: block; width: 28px; height: 1px; background: var(--white); transition: all 0.3s ease; }
 .nav-hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
@@ -496,6 +501,8 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
 .booking-image::after { display: none; }
 .footer { padding: 2.5rem 1.25rem 1.5rem; }
 .nav-logo img { height: 35px; }
+.nav-right { gap: 0.85rem; }
+.lang-btn { font-size: 0.6rem; padding: 0.3rem 0.45rem; }
 }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--black); }
@@ -865,7 +872,7 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
             </div>
             
             <div class="loading-info">
-                <span class="status-text" id="status-text">INICIALIZANDO...</span>
+                <span class="status-text" id="status-text" data-i18n="preloader.init">INICIALIZANDO...</span>
                 <span class="percentage" id="percentage-text">0%</span>
             </div>
         </div>
@@ -876,112 +883,119 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
 <img src="logo branca amarelo.png" alt="Bier &amp; Barba" />
 </a>
 <ul class="nav-links">
-<li><a href="#about">Nossa História</a></li>
-<li><a href="#services">Serviços</a></li>
-<li><a href="#gallery">Galeria</a></li>
-<li><a href="#testimonials">Depoimentos</a></li>
+<li><a href="#about" data-i18n="nav.about">Nuestra Historia</a></li>
+<li><a href="#services" data-i18n="nav.services">Servicios</a></li>
+<li><a href="#gallery" data-i18n="nav.gallery">Galería</a></li>
+<li><a href="#testimonials" data-i18n="nav.testimonials">Testimonios</a></li>
 </ul>
-<a class="nav-cta" href="#booking">Agendar Horário</a>
+<div class="nav-right">
+<div class="lang-switcher" role="group" aria-label="Language selector">
+<button type="button" class="lang-btn active" data-lang="es" onclick="window.setLanguage('es')" aria-label="Español" aria-pressed="true">ES</button>
+<button type="button" class="lang-btn" data-lang="pt" onclick="window.setLanguage('pt')" aria-label="Português" aria-pressed="false">PT</button>
+<button type="button" class="lang-btn" data-lang="en" onclick="window.setLanguage('en')" aria-label="English" aria-pressed="false">EN</button>
+</div>
+<a class="nav-cta" href="#booking" data-i18n="nav.cta">Reservar Cita</a>
 <div class="nav-hamburger" id="hamburger">
 <span></span><span></span><span></span>
+</div>
 </div>
 </nav>
 <!-- Navegação Mobile -->
 <div class="mobile-nav" id="mobileNav">
-<a href="#about" onclick="closeMobileNav()">Nossa História</a>
-<a href="#services" onclick="closeMobileNav()">Serviços</a>
-<a href="#gallery" onclick="closeMobileNav()">Galeria</a>
-<a href="#testimonials" onclick="closeMobileNav()">Depoimentos</a>
-<a href="#booking" onclick="closeMobileNav()">Agendar Horário</a>
+<a href="#about" onclick="closeMobileNav()" data-i18n="nav.about">Nuestra Historia</a>
+<a href="#services" onclick="closeMobileNav()" data-i18n="nav.services">Servicios</a>
+<a href="#gallery" onclick="closeMobileNav()" data-i18n="nav.gallery">Galería</a>
+<a href="#testimonials" onclick="closeMobileNav()" data-i18n="nav.testimonials">Testimonios</a>
+<a href="#booking" onclick="closeMobileNav()" data-i18n="nav.cta">Reservar Cita</a>
 </div>
 <!-- Hero Section -->
 <section class="hero">
 <div class="hero-content">
 <div class="hero-tag">
 <span class="hero-tag-line"></span>
-<span class="hero-tag-text">Barbearia Premium &amp; Cerveja Artesanal</span>
+<span class="hero-tag-text" data-i18n="hero.tag">Barbería Premium &amp; Cerveza Artesanal</span>
 </div>
-<h1 class="hero-title">
-<span>MAIS QUE UMA</span>
-<span>BARBEARIA.</span>
-<span class="title-stroke">UM BRINDE AO SEU ESTILO.</span>
+<h1 class="hero-title" data-i18n-html="hero.title">
+<span>MÁS QUE UNA</span>
+<span>BARBERÍA.</span>
+<span class="title-stroke">UN BRINDIS POR TU ESTILO.</span>
 </h1>
-<p class="hero-desc">
-Cortes impecáveis, barba alinhada e a experiência única de apreciar uma cerveja artesanal enquanto cuida do visual.
+<p class="hero-desc" data-i18n="hero.desc">
+Cortes impecables, barba alineada y la experiencia única de disfrutar una cerveza artesanal mientras cuidas tu estilo.
 </p>
 <div class="hero-actions">
 <a class="btn-primary" href="#booking">
-<span>Agendar meu horário</span>
+<span data-i18n="hero.ctaPrimary">Reservar mi cita</span>
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
 </a>
 <a class="btn-outline" href="#services">
-<span>Nossos Serviços</span>
+<span data-i18n="hero.ctaSecondary">Nuestros Servicios</span>
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
 </a>
 </div>
 </div>
 <div class="hero-image">
-<img alt="Barbeiro profissional em ação na Bier e Barba" loading="eager" src="assets/photo-1621605815971-fbc98d6650_2ef33d15070f.avif"/>
+<img alt="Barbero profesional en acción en Bier y Barba" data-i18n-alt="hero.imgAlt" loading="eager" src="assets/photo-1621605815971-fbc98d6650_2ef33d15070f.avif"/>
 </div>
 </section>
 <!-- Marquee -->
 <div class="marquee-section">
 <div class="marquee-track">
 <div class="marquee-item">
-<span>Corte Clássico</span><div class="dot"></div>
-<span>Barba Premium</span><div class="dot"></div>
-<span>Cerveja Artesanal</span><div class="dot"></div>
-<span>Experiência Única</span><div class="dot"></div>
-<span>Navalha Quente</span><div class="dot"></div>
-<span>Estilo &amp; Sabor</span><div class="dot"></div>
-<span>Ambiente Exclusivo</span><div class="dot"></div>
-<span>Tradição &amp; Craft</span><div class="dot"></div>
+<span data-i18n="marquee.1">Corte Clásico</span><div class="dot"></div>
+<span data-i18n="marquee.2">Barba Premium</span><div class="dot"></div>
+<span data-i18n="marquee.3">Cerveza Artesanal</span><div class="dot"></div>
+<span data-i18n="marquee.4">Experiencia Única</span><div class="dot"></div>
+<span data-i18n="marquee.5">Navaja Caliente</span><div class="dot"></div>
+<span data-i18n="marquee.6">Estilo &amp; Sabor</span><div class="dot"></div>
+<span data-i18n="marquee.7">Ambiente Exclusivo</span><div class="dot"></div>
+<span data-i18n="marquee.8">Tradición &amp; Craft</span><div class="dot"></div>
 </div>
 <div class="marquee-item">
-<span>Corte Clássico</span><div class="dot"></div>
-<span>Barba Premium</span><div class="dot"></div>
-<span>Cerveja Artesanal</span><div class="dot"></div>
-<span>Experiência Única</span><div class="dot"></div>
-<span>Navalha Quente</span><div class="dot"></div>
-<span>Estilo &amp; Sabor</span><div class="dot"></div>
-<span>Ambiente Exclusivo</span><div class="dot"></div>
-<span>Tradição &amp; Craft</span><div class="dot"></div>
+<span data-i18n="marquee.1">Corte Clásico</span><div class="dot"></div>
+<span data-i18n="marquee.2">Barba Premium</span><div class="dot"></div>
+<span data-i18n="marquee.3">Cerveza Artesanal</span><div class="dot"></div>
+<span data-i18n="marquee.4">Experiencia Única</span><div class="dot"></div>
+<span data-i18n="marquee.5">Navaja Caliente</span><div class="dot"></div>
+<span data-i18n="marquee.6">Estilo &amp; Sabor</span><div class="dot"></div>
+<span data-i18n="marquee.7">Ambiente Exclusivo</span><div class="dot"></div>
+<span data-i18n="marquee.8">Tradición &amp; Craft</span><div class="dot"></div>
 </div>
 </div>
 </div>
 <!-- Sobre Nós -->
 <section class="about" id="about">
 <div class="about-images reveal">
-<img alt="Interior da Bier e Barba" class="about-img-main" src="assets/imagem_bier.png"/>
-<img alt="Ferramentas de barbearia artesanal" class="about-img-secondary" src="assets/photo-1599351431202-1e0f013789_d9786b1e3f2f.avif"/>
+<img alt="Interior de Bier y Barba" data-i18n-alt="about.img1Alt" class="about-img-main" src="assets/imagem_bier.png"/>
+<img alt="Herramientas de barbería artesanal" data-i18n-alt="about.img2Alt" class="about-img-secondary" src="assets/photo-1599351431202-1e0f013789_d9786b1e3f2f.avif"/>
 <div class="about-accent">B&amp;B</div>
 </div>
 <div class="about-content">
 <div class="section-tag reveal">
 <span class="section-tag-line"></span>
-<span class="section-tag-text">Nossa História</span>
+<span class="section-tag-text" data-i18n="about.tag">Nuestra Historia</span>
 </div>
-<h2 class="section-title reveal reveal-delay-1">
-ONDE TRADIÇÃO E<br/><span class="italic">Cerveja</span><br/>SE ENCONTRAM
+<h2 class="section-title reveal reveal-delay-1" data-i18n-html="about.title">
+DONDE TRADICIÓN Y<br/><span class="italic">Cerveza</span><br/>SE ENCUENTRAN
 </h2>
-<p class="about-text reveal reveal-delay-2">
-Na Bier &amp; Barba, acreditamos que cuidar do visual vai muito além de um simples corte. Criamos um espaço onde estilo, tradição e sabor se encontram. Aqui, cada detalhe foi pensado para oferecer uma experiência completa: desde o atendimento personalizado até o prazer de degustar uma cerveja artesanal enquanto você relaxa.
+<p class="about-text reveal reveal-delay-2" data-i18n="about.p1">
+En Bier &amp; Barba, creemos que cuidar tu imagen va mucho más allá de un simple corte. Creamos un espacio donde el estilo, la tradición y el sabor se encuentran. Aquí, cada detalle fue pensado para ofrecerte una experiencia completa: desde una atención personalizada hasta el placer de degustar una cerveza artesanal mientras te relajas.
 </p>
-<p class="about-text reveal reveal-delay-3">
-Mais do que uma barbearia, somos um ponto de encontro para quem valoriza qualidade, ambiente e personalidade.
+<p class="about-text reveal reveal-delay-3" data-i18n="about.p2">
+Más que una barbería, somos un punto de encuentro para quienes valoran la calidad, el ambiente y la personalidad.
 </p>
 <div class="about-stats reveal reveal-delay-4">
 <div>
 <div class="stat-number">5+</div>
-<div class="stat-label">Anos de Experiência</div>
+<div class="stat-label" data-i18n="about.stat1">Años de Experiencia</div>
 </div>
 <div>
 <div class="stat-number">10K+</div>
-<div class="stat-label">Clientes Satisfeitos</div>
+<div class="stat-label" data-i18n="about.stat2">Clientes Satisfechos</div>
 </div>
 <div>
 <div class="stat-number">30+</div>
-<div class="stat-label">Rótulos de Cerveja</div>
+<div class="stat-label" data-i18n="about.stat3">Etiquetas de Cerveza</div>
 </div>
 </div>
 </div>
@@ -993,22 +1007,22 @@ Mais do que uma barbearia, somos um ponto de encontro para quem valoriza qualida
 <div class="feature-icon-wrapper">
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.97 4.43c-.31.17-.69.17-1 0L3.53 17.38c-.32-.17-.53-.5-.53-.88V7.5c0-.38.21-.71.53-.88l7.97-4.43c.31-.17.69-.17 1 0l7.97 4.43c.32.17.53.5.53.88v9Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
 </div>
-<h3 class="feature-title">EXPERIÊNCIA BIER</h3>
-<p class="feature-desc">Uma seleção exclusiva de cervejas artesanais geladas à sua disposição enquanto cuidamos do seu estilo.</p>
+<h3 class="feature-title" data-i18n="features.1.title">EXPERIENCIA BIER</h3>
+<p class="feature-desc" data-i18n="features.1.desc">Una selección exclusiva de cervezas artesanales bien frías a tu disposición mientras cuidamos tu estilo.</p>
 </div>
 <div class="feature-item reveal reveal-delay-1">
 <div class="feature-icon-wrapper">
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6m0 0H9m9 0v9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
 </div>
-<h3 class="feature-title">TRADIÇÃO E NAVALHA</h3>
-<p class="feature-desc">O clássico ritual de barbearia com navalha e toalha quente, elevado pelo conforto da modernidade.</p>
+<h3 class="feature-title" data-i18n="features.2.title">TRADICIÓN Y NAVAJA</h3>
+<p class="feature-desc" data-i18n="features.2.desc">El clásico ritual de barbería con navaja y toalla caliente, elevado por la comodidad de la modernidad.</p>
 </div>
 <div class="feature-item reveal reveal-delay-2">
 <div class="feature-icon-wrapper">
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
 </div>
-<h3 class="feature-title">AMBIENTE PREMIUM</h3>
-<p class="feature-desc">Um espaço pensado para o seu relaxamento total. Privacidade, boa música e atendimento excepcional.</p>
+<h3 class="feature-title" data-i18n="features.3.title">AMBIENTE PREMIUM</h3>
+<p class="feature-desc" data-i18n="features.3.desc">Un espacio pensado para tu relajación total. Privacidad, buena música y una atención excepcional.</p>
 </div>
 </div>
 </section>
@@ -1018,49 +1032,49 @@ Mais do que uma barbearia, somos um ponto de encontro para quem valoriza qualida
 <div>
 <div class="section-tag reveal">
 <span class="section-tag-line"></span>
-<span class="section-tag-text">O Que Oferecemos</span>
+<span class="section-tag-text" data-i18n="services.tag">Lo Que Ofrecemos</span>
 </div>
-<h2 class="section-title reveal reveal-delay-1">
-NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
+<h2 class="section-title reveal reveal-delay-1" data-i18n-html="services.title">
+NUESTROS <span class="italic">Servicios</span><br/>PREMIUM
 </h2>
 </div>
 <div class="services-header-right reveal reveal-delay-2">
-<p>Cada serviço é executado com precisão e cuidado, utilizando produtos selecionados e técnicas refinadas.</p>
+<p data-i18n="services.subtitle">Cada servicio se ejecuta con precisión y cuidado, utilizando productos seleccionados y técnicas refinadas.</p>
 </div>
 </div>
 <div class="services-grid">
 <div class="service-card reveal">
 <svg aria-hidden="true" class="iconify service-icon" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.654 1.633a.75.75 0 0 0-1.308.735l5.794 10.304l-2.708 4.815a3.751 3.751 0 1 0-.136 3.303L12 14.202l3.704 6.588a3.75 3.75 0 1 0-.136-3.303l-2.708-4.815l5.794-10.304a.75.75 0 0 0-1.308-.735L12 11.142z" fill="currentColor"></path></svg>
 <svg aria-hidden="true" class="iconify service-arrow" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6m0 0H9m9 0v9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
-<h3 class="service-name">CORTE CLÁSSICO</h3>
-<p class="service-desc">Um corte preciso e estiloso, feito por profissionais experientes, acompanhado de uma cerveja artesanal selecionada para tornar sua experiência ainda mais agradável.</p>
+<h3 class="service-name" data-i18n="services.1.name">CORTE CLÁSICO</h3>
+<p class="service-desc" data-i18n="services.1.desc">Un corte preciso y con estilo, realizado por profesionales con experiencia, acompañado de una cerveza artesanal seleccionada para hacer tu visita aún más agradable.</p>
 </div>
 <div class="service-card reveal reveal-delay-1">
 <svg aria-hidden="true" class="iconify service-icon" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.832 21.801c3.126-.626 7.168-2.875 7.168-8.69c0-5.291-3.873-8.815-6.658-10.434c-.619-.36-1.342.113-1.342.828v1.828c0 1.442-.606 4.074-2.29 5.169c-.86.559-1.79-.278-1.894-1.298l-.086-.838c-.1-.974-1.092-1.565-1.87-.971C4.461 8.46 3 10.33 3 13.11C3 20.221 8.289 22 10.933 22q.232 0 .484-.015C10.111 21.874 8 21.064 8 18.444c0-2.05 1.495-3.435 2.631-4.11c.306-.18.663.055.663.41v.59c0 .45.175 1.155.59 1.637c.47.546 1.159-.026 1.214-.744c.018-.226.246-.37.442-.256c.641.375 1.46 1.175 1.46 2.473c0 2.048-1.129 2.99-2.168 3.357" fill="currentColor"></path></svg>
 <svg aria-hidden="true" class="iconify service-arrow" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6m0 0H9m9 0v9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
-<h3 class="service-name">BARBA PREMIUM</h3>
-<p class="service-desc">Modelagem completa da barba com toalha quente, navalha e finalização impecável — com direito a uma cerveja gelada enquanto você relaxa.</p>
+<h3 class="service-name" data-i18n="services.2.name">BARBA PREMIUM</h3>
+<p class="service-desc" data-i18n="services.2.desc">Perfilado completo de barba con toalla caliente, navaja y acabado impecable — con derecho a una cerveza bien fría mientras te relajas.</p>
 </div>
 <div class="service-card reveal reveal-delay-2">
 <svg aria-hidden="true" class="iconify service-icon" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m20.092 14.326l.193-1.894c.103-1.011.17-1.678.117-2.099h.02c.871 0 1.578-.746 1.578-1.666S21.293 7 20.421 7s-1.579.746-1.579 1.667c0 .416.145.797.384 1.089c-.343.223-.792.695-1.468 1.405c-.52.547-.78.82-1.07.863a.84.84 0 0 1-.473-.07c-.268-.124-.447-.462-.804-1.139L13.527 7.25c-.22-.417-.405-.766-.572-1.047c.683-.368 1.15-1.117 1.15-1.98C14.105 2.994 13.163 2 12 2s-2.105.995-2.105 2.222c0 .864.467 1.613 1.15 1.98c-.167.282-.351.631-.572 1.048L8.59 10.816c-.358.676-.537 1.014-.805 1.139a.84.84 0 0 1-.473.07c-.29-.043-.55-.317-1.07-.864c-.676-.71-1.125-1.182-1.468-1.405c.24-.292.384-.673.384-1.09C5.158 7.747 4.45 7 3.578 7C2.708 7 2 7.746 2 8.667c0 .92.707 1.666 1.579 1.666h.019c-.054.42.014 1.088.117 2.099l.193 1.894c.107 1.051.196 2.051.306 2.952h15.572c.11-.9.199-1.901.306-2.952M10.855 22h2.29c2.985 0 4.478 0 5.474-.94c.434-.412.71-1.152.908-2.116H4.473c.198.964.473 1.704.908 2.115C6.377 22 7.87 22 10.855 22" fill="currentColor"></path></svg>
 <svg aria-hidden="true" class="iconify service-arrow" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6m0 0H9m9 0v9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
-<h3 class="service-name">COMBO BIER &amp; BARBA</h3>
-<p class="service-desc">Corte + barba + degustação especial de cerveja artesanal. A experiência completa para quem valoriza estilo e bons momentos.</p>
+<h3 class="service-name" data-i18n="services.3.name">COMBO BIER &amp; BARBA</h3>
+<p class="service-desc" data-i18n="services.3.desc">Corte + barba + degustación especial de cerveza artesanal. La experiencia completa para quienes valoran el estilo y los buenos momentos.</p>
 </div>
 <div class="service-card reveal reveal-delay-3">
 <svg aria-hidden="true" class="iconify service-icon" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a5 5 0 0 0-5 5v3a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5zm3 8a3 3 0 0 1-6 0V7a3 3 0 0 1 6 0zm-3 4c-3.87 0-7 2.13-7 4.75V20h14v-1.25c0-2.62-3.13-4.75-7-4.75zm-5 4.19c.6-1.11 2.53-1.94 5-1.94s4.4 1.13 5 1.94H7z" fill="currentColor"></path></svg>
 <svg aria-hidden="true" class="iconify service-arrow" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6m0 0H9m9 0v9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
-<h3 class="service-name">LIMPEZA FACIAL</h3>
-<p class="service-desc">Limpeza facial profunda com produtos de alta qualidade para revitalizar e cuidar da saúde da sua pele.</p>
+<h3 class="service-name" data-i18n="services.4.name">LIMPIEZA FACIAL</h3>
+<p class="service-desc" data-i18n="services.4.desc">Limpieza facial profunda con productos de alta calidad para revitalizar y cuidar la salud de tu piel.</p>
 </div>
 </div>
 </section>
 <!-- CTA Intermediário -->
 <section class="cta-mid reveal">
 <div class="cta-mid-content">
-<h2 class="cta-mid-title">PRONTO PARA ELEVAR SEU ESTILO?</h2>
+<h2 class="cta-mid-title" data-i18n="ctaMid.title">¿LISTO PARA ELEVAR TU ESTILO?</h2>
 <a class="btn-primary" href="#booking">
-<span>Reservar agora</span>
+<span data-i18n="ctaMid.btn">Reservar ahora</span>
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
 </a>
 </div>
@@ -1070,45 +1084,45 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
 <div class="gallery-header">
 <div class="section-tag reveal" style="justify-content: center;">
 <span class="section-tag-line"></span>
-<span class="section-tag-text">Muito Além do Corte</span>
+<span class="section-tag-text" data-i18n="gallery.tag">Mucho Más Que Un Corte</span>
 <span class="section-tag-line"></span>
 </div>
-<h2 class="section-title reveal reveal-delay-1">A <span class="italic">Experiência</span> EM DETALHES</h2>
-<p class="about-text reveal reveal-delay-2" style="max-width:600px;margin:0 auto;">Aqui, cada cliente vive uma experiência. Ambiente aconchegante, música de qualidade, atendimento de alto nível e uma curadoria especial de cervejas artesanais. Porque estilo também é saber aproveitar o momento.</p>
+<h2 class="section-title reveal reveal-delay-1" data-i18n-html="gallery.title">LA <span class="italic">Experiencia</span> EN DETALLES</h2>
+<p class="about-text reveal reveal-delay-2" style="max-width:600px;margin:0 auto;" data-i18n="gallery.desc">Aquí, cada cliente vive una experiencia. Ambiente acogedor, buena música, atención de alto nivel y una curaduría especial de cervezas artesanales. Porque el estilo también es saber disfrutar el momento.</p>
 </div>
 <div class="gallery-grid">
 <div class="gallery-item reveal">
-<img alt="Corte fade de precisão" src="assets/photo-1622286342621-4bd786c244_49252f554553.avif"/>
-<div class="gallery-overlay"><span class="gallery-overlay-text">CORTE PRECISO</span></div>
+<img alt="Corte fade de precisión" data-i18n-alt="gallery.1.alt" src="assets/photo-1622286342621-4bd786c244_49252f554553.avif"/>
+<div class="gallery-overlay"><span class="gallery-overlay-text" data-i18n="gallery.1.label">CORTE PRECISO</span></div>
 </div>
 <div class="gallery-item reveal reveal-delay-1">
-<img alt="Modelagem de barba artesanal" src="assets/barba.png"/>
-<div class="gallery-overlay"><span class="gallery-overlay-text">BARBA ARTESANAL</span></div>
+<img alt="Modelado de barba artesanal" data-i18n-alt="gallery.2.alt" src="assets/barba.png"/>
+<div class="gallery-overlay"><span class="gallery-overlay-text" data-i18n="gallery.2.label">BARBA ARTESANAL</span></div>
 </div>
 <div class="gallery-item reveal reveal-delay-2">
-<img alt="Ritual da toalha quente" src="assets/toalha_quente.png"/>
-<div class="gallery-overlay"><span class="gallery-overlay-text">RITUAL DA TOALHA</span></div>
+<img alt="Ritual de la toalla caliente" data-i18n-alt="gallery.3.alt" src="assets/toalha_quente.png"/>
+<div class="gallery-overlay"><span class="gallery-overlay-text" data-i18n="gallery.3.label">RITUAL DE LA TOALLA</span></div>
 </div>
 <div class="gallery-item reveal reveal-delay-1">
-<img alt="Ambiente da Bier e Barba" src="assets/experiencia.png"/>
-<div class="gallery-overlay"><span class="gallery-overlay-text">A EXPERIÊNCIA</span></div>
+<img alt="Ambiente de Bier y Barba" data-i18n-alt="gallery.4.alt" src="assets/experiencia.png"/>
+<div class="gallery-overlay"><span class="gallery-overlay-text" data-i18n="gallery.4.label">LA EXPERIENCIA</span></div>
 </div>
 <div class="gallery-item reveal reveal-delay-2">
-<img alt="Detalhes de finalização" src="assets/photo-1493256338651-d82f7acb2b_8c40485c6ec9.avif"/>
-<div class="gallery-overlay"><span class="gallery-overlay-text">TOQUES FINAIS</span></div>
+<img alt="Detalles de acabado" data-i18n-alt="gallery.5.alt" src="assets/photo-1493256338651-d82f7acb2b_8c40485c6ec9.avif"/>
+<div class="gallery-overlay"><span class="gallery-overlay-text" data-i18n="gallery.5.label">TOQUES FINALES</span></div>
 </div>
 </div>
 </section>
 <!-- Depoimentos -->
 <section class="testimonials" id="testimonials">
-<div class="testimonial-bg-text">CLIENTES</div>
+<div class="testimonial-bg-text" data-i18n="testimonials.bg">CLIENTES</div>
 <div class="testimonials-header">
 <div class="section-tag reveal" style="justify-content: center;">
 <span class="section-tag-line"></span>
-<span class="section-tag-text">Depoimentos</span>
+<span class="section-tag-text" data-i18n="testimonials.tag">Testimonios</span>
 <span class="section-tag-line"></span>
 </div>
-<h2 class="section-title reveal reveal-delay-1">O QUE NOSSOS <span class="italic">Clientes</span> DIZEM</h2>
+<h2 class="section-title reveal reveal-delay-1" data-i18n-html="testimonials.title">LO QUE NUESTROS <span class="italic">Clientes</span> DICEN</h2>
 </div>
 <div class="testimonial-slider">
 <div class="testimonial-item">
@@ -1119,9 +1133,9 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.153 5.408C10.42 3.136 11.053 2 12 2s1.58 1.136 2.847 3.408l.328.588c.36.646.54.969.82 1.182s.63.292 1.33.45l.636.144c2.46.557 3.689.835 3.982 1.776c.292.94-.546 1.921-2.223 3.882l-.434.507c-.476.557-.715.836-.822 1.18c-.107.345-.071.717.001 1.46l.066.677c.253 2.617.38 3.925-.386 4.506s-1.918.051-4.22-1.009l-.597-.274c-.654-.302-.981-.452-1.328-.452s-.674.15-1.328.452l-.596.274c-2.303 1.06-3.455 1.59-4.22 1.01c-.767-.582-.64-1.89-.387-4.507l.066-.676c.072-.744.108-1.116 0-1.46c-.106-.345-.345-.624-.821-1.18l-.434-.508c-1.677-1.96-2.515-2.941-2.223-3.882S3.58 8.328 6.04 7.772l.636-.144c.699-.158 1.048-.237 1.329-.45s.46-.536.82-1.182z" fill="currentColor"></path></svg>
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.153 5.408C10.42 3.136 11.053 2 12 2s1.58 1.136 2.847 3.408l.328.588c.36.646.54.969.82 1.182s.63.292 1.33.45l.636.144c2.46.557 3.689.835 3.982 1.776c.292.94-.546 1.921-2.223 3.882l-.434.507c-.476.557-.715.836-.822 1.18c-.107.345-.071.717.001 1.46l.066.677c.253 2.617.38 3.925-.386 4.506s-1.918.051-4.22-1.009l-.597-.274c-.654-.302-.981-.452-1.328-.452s-.674.15-1.328.452l-.596.274c-2.303 1.06-3.455 1.59-4.22 1.01c-.767-.582-.64-1.89-.387-4.507l.066-.676c.072-.744.108-1.116 0-1.46c-.106-.345-.345-.624-.821-1.18l-.434-.508c-1.677-1.96-2.515-2.941-2.223-3.882S3.58 8.328 6.04 7.772l.636-.144c.699-.158 1.048-.237 1.329-.45s.46-.536.82-1.182z" fill="currentColor"></path></svg>
 </div>
-<p class="testimonial-quote">"Melhor barbearia da cidade! Atendimento incrível e a cerveja faz toda a diferença. Ambiente top e os barbeiros são verdadeiros artistas."</p>
+<p class="testimonial-quote" data-i18n="testimonials.1.quote">"¡La mejor barbería de la ciudad! Atención increíble y la cerveza marca toda la diferencia. Ambiente de primera y los barberos son verdaderos artistas."</p>
 <div class="testimonial-author-name">RAFAEL SANTOS</div>
-<div class="testimonial-author-title">Cliente desde 2022</div>
+<div class="testimonial-author-title" data-i18n="testimonials.1.since">Cliente desde 2022</div>
 </div>
 <div class="testimonial-item">
 <div class="testimonial-stars">
@@ -1131,9 +1145,9 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.153 5.408C10.42 3.136 11.053 2 12 2s1.58 1.136 2.847 3.408l.328.588c.36.646.54.969.82 1.182s.63.292 1.33.45l.636.144c2.46.557 3.689.835 3.982 1.776c.292.94-.546 1.921-2.223 3.882l-.434.507c-.476.557-.715.836-.822 1.18c-.107.345-.071.717.001 1.46l.066.677c.253 2.617.38 3.925-.386 4.506s-1.918.051-4.22-1.009l-.597-.274c-.654-.302-.981-.452-1.328-.452s-.674.15-1.328.452l-.596.274c-2.303 1.06-3.455 1.59-4.22 1.01c-.767-.582-.64-1.89-.387-4.507l.066-.676c.072-.744.108-1.116 0-1.46c-.106-.345-.345-.624-.821-1.18l-.434-.508c-1.677-1.96-2.515-2.941-2.223-3.882S3.58 8.328 6.04 7.772l.636-.144c.699-.158 1.048-.237 1.329-.45s.46-.536.82-1.182z" fill="currentColor"></path></svg>
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.153 5.408C10.42 3.136 11.053 2 12 2s1.58 1.136 2.847 3.408l.328.588c.36.646.54.969.82 1.182s.63.292 1.33.45l.636.144c2.46.557 3.689.835 3.982 1.776c.292.94-.546 1.921-2.223 3.882l-.434.507c-.476.557-.715.836-.822 1.18c-.107.345-.071.717.001 1.46l.066.677c.253 2.617.38 3.925-.386 4.506s-1.918.051-4.22-1.009l-.597-.274c-.654-.302-.981-.452-1.328-.452s-.674.15-1.328.452l-.596.274c-2.303 1.06-3.455 1.59-4.22 1.01c-.767-.582-.64-1.89-.387-4.507l.066-.676c.072-.744.108-1.116 0-1.46c-.106-.345-.345-.624-.821-1.18l-.434-.508c-1.677-1.96-2.515-2.941-2.223-3.882S3.58 8.328 6.04 7.772l.636-.144c.699-.158 1.048-.237 1.329-.45s.46-.536.82-1.182z" fill="currentColor"></path></svg>
 </div>
-<p class="testimonial-quote">"Experiência única. Saí com o visual renovado e ainda descobri uma cerveja muito boa. O combo corte + barba + cerveja é imperdível. Recomendo demais!"</p>
+<p class="testimonial-quote" data-i18n="testimonials.2.quote">"Experiencia única. Salí con el look renovado y además descubrí una cerveza muy buena. El combo corte + barba + cerveza es imperdible. ¡Lo recomiendo muchísimo!"</p>
 <div class="testimonial-author-name">LUCAS FERREIRA</div>
-<div class="testimonial-author-title">Cliente desde 2023</div>
+<div class="testimonial-author-title" data-i18n="testimonials.2.since">Cliente desde 2023</div>
 </div>
 <div class="testimonial-item">
 <div class="testimonial-stars">
@@ -1143,9 +1157,9 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.153 5.408C10.42 3.136 11.053 2 12 2s1.58 1.136 2.847 3.408l.328.588c.36.646.54.969.82 1.182s.63.292 1.33.45l.636.144c2.46.557 3.689.835 3.982 1.776c.292.94-.546 1.921-2.223 3.882l-.434.507c-.476.557-.715.836-.822 1.18c-.107.345-.071.717.001 1.46l.066.677c.253 2.617.38 3.925-.386 4.506s-1.918.051-4.22-1.009l-.597-.274c-.654-.302-.981-.452-1.328-.452s-.674.15-1.328.452l-.596.274c-2.303 1.06-3.455 1.59-4.22 1.01c-.767-.582-.64-1.89-.387-4.507l.066-.676c.072-.744.108-1.116 0-1.46c-.106-.345-.345-.624-.821-1.18l-.434-.508c-1.677-1.96-2.515-2.941-2.223-3.882S3.58 8.328 6.04 7.772l.636-.144c.699-.158 1.048-.237 1.329-.45s.46-.536.82-1.182z" fill="currentColor"></path></svg>
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.153 5.408C10.42 3.136 11.053 2 12 2s1.58 1.136 2.847 3.408l.328.588c.36.646.54.969.82 1.182s.63.292 1.33.45l.636.144c2.46.557 3.689.835 3.982 1.776c.292.94-.546 1.921-2.223 3.882l-.434.507c-.476.557-.715.836-.822 1.18c-.107.345-.071.717.001 1.46l.066.677c.253 2.617.38 3.925-.386 4.506s-1.918.051-4.22-1.009l-.597-.274c-.654-.302-.981-.452-1.328-.452s-.674.15-1.328.452l-.596.274c-2.303 1.06-3.455 1.59-4.22 1.01c-.767-.582-.64-1.89-.387-4.507l.066-.676c.072-.744.108-1.116 0-1.46c-.106-.345-.345-.624-.821-1.18l-.434-.508c-1.677-1.96-2.515-2.941-2.223-3.882S3.58 8.328 6.04 7.772l.636-.144c.699-.158 1.048-.237 1.329-.45s.46-.536.82-1.182z" fill="currentColor"></path></svg>
 </div>
-<p class="testimonial-quote">"Já fui em barbearias no mundo todo, e a Bier &amp; Barba está entre as melhores. O ambiente, o cuidado e a cerveja artesanal criam algo especial. Virei cliente fiel."</p>
+<p class="testimonial-quote" data-i18n="testimonials.3.quote">"He ido a barberías en todo el mundo, y Bier &amp; Barba está entre las mejores. El ambiente, el cuidado y la cerveza artesanal crean algo especial. Me volví cliente fiel."</p>
 <div class="testimonial-author-name">MARCOS OLIVEIRA</div>
-<div class="testimonial-author-title">Cliente desde 2021</div>
+<div class="testimonial-author-title" data-i18n="testimonials.3.since">Cliente desde 2021</div>
 </div>
 </div>
 <div class="testimonial-nav" id="testimonialNav">
@@ -1158,69 +1172,69 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
 <section class="booking" id="booking">
 <div class="booking-inner">
 <div class="booking-image reveal">
-<img alt="Cadeira da Bier e Barba" src="assets/agendamento.png"/>
+<img alt="Silla de Bier y Barba" data-i18n-alt="booking.imgAlt" src="assets/agendamento.png"/>
 </div>
 <div class="booking-form-wrapper">
 <div class="section-tag reveal">
 <span class="section-tag-line"></span>
-<span class="section-tag-text">Visite a Bier &amp; Barba</span>
+<span class="section-tag-text" data-i18n="booking.tag">Visita Bier &amp; Barba</span>
 </div>
-<h2 class="section-title reveal reveal-delay-1">AGENDE SEU <span class="italic">Horário</span></h2>
+<h2 class="section-title reveal reveal-delay-1" data-i18n-html="booking.title">RESERVA TU <span class="italic">Cita</span></h2>
 <form class="booking-form reveal reveal-delay-2" id="bier-booking-form" autocomplete="off">
     <div class="form-row">
         <div class="form-group">
-            <label>Nome</label>
-            <input id="booking-fname" placeholder="Seu nome" type="text" autocomplete="off" spellcheck="false" required/>
+            <label data-i18n="booking.fnameLabel">Nombre</label>
+            <input id="booking-fname" placeholder="Tu nombre" data-i18n-placeholder="booking.fnamePlaceholder" type="text" autocomplete="off" spellcheck="false" required/>
         </div>
         <div class="form-group">
-            <label>Sobrenome</label>
-            <input id="booking-lname" placeholder="Seu sobrenome" type="text" autocomplete="off" spellcheck="false" required/>
+            <label data-i18n="booking.lnameLabel">Apellido</label>
+            <input id="booking-lname" placeholder="Tu apellido" data-i18n-placeholder="booking.lnamePlaceholder" type="text" autocomplete="off" spellcheck="false" required/>
         </div>
     </div>
     <div class="form-row">
         <div class="form-group">
-            <label>E-mail</label>
-            <input id="booking-email" placeholder="seu@email.com" type="email" autocomplete="off" spellcheck="false" required/>
+            <label data-i18n="booking.emailLabel">Correo electrónico</label>
+            <input id="booking-email" placeholder="tu@correo.com" data-i18n-placeholder="booking.emailPlaceholder" type="email" autocomplete="off" spellcheck="false" required/>
         </div>
         <div class="form-group">
-            <label>Telefone</label>
+            <label data-i18n="booking.phoneLabel">Teléfono</label>
             <input id="booking-phone" placeholder="(11) 99999-0000" type="tel" autocomplete="off" spellcheck="false" required/>
         </div>
     </div>
     <div class="form-group">
-        <label>Selecione o Serviço</label>
+        <label data-i18n="booking.serviceLabel">Selecciona el Servicio</label>
         <select id="booking-service" class="hidden-select" required>
-            <option value="">Carregando serviços...</option>
+            <option value="">Cargando servicios...</option>
         </select>
         <div class="custom-select-wrapper" id="custom-select-service-wrapper">
-            <div class="custom-select-trigger" id="custom-select-service-trigger">Carregando serviços...</div>
+            <div class="custom-select-trigger" id="custom-select-service-trigger">Cargando servicios...</div>
             <div class="custom-select-options" id="custom-select-service-options"></div>
         </div>
     </div>
     <div class="form-group">
-        <label>Selecione o Profissional</label>
+        <label data-i18n="booking.staffLabel">Selecciona el Profesional</label>
         <select id="booking-staff" class="hidden-select" required disabled>
-            <option value="">Selecione primeiro o serviço...</option>
+            <option value="">Selecciona primero el servicio...</option>
         </select>
         <div class="custom-select-wrapper" id="custom-select-staff-wrapper">
-            <div class="custom-select-trigger disabled" id="custom-select-staff-trigger">Selecione primeiro o serviço...</div>
+            <div class="custom-select-trigger disabled" id="custom-select-staff-trigger">Selecciona primero el servicio...</div>
             <div class="custom-select-options" id="custom-select-staff-options"></div>
         </div>
     </div>
     <div class="form-row">
         <div class="form-group" style="position: relative;">
-            <label>Data</label>
-            <input id="booking-date" type="text" placeholder="Selecione uma data..." readonly autocomplete="off" spellcheck="false" required disabled/>
+            <label data-i18n="booking.dateLabel">Fecha</label>
+            <input id="booking-date" type="text" placeholder="Selecciona una fecha..." data-i18n-placeholder="booking.datePlaceholder" readonly autocomplete="off" spellcheck="false" required disabled/>
             <!-- Calendário Popover 100% Customizado -->
             <div id="booking-calendar-popover" class="custom-calendar-popover"></div>
         </div>
         <div class="form-group">
-            <label>Horário</label>
+            <label data-i18n="booking.timeLabel">Horario</label>
             <select id="booking-time" class="hidden-select" required disabled>
-                <option value="">Selecione o profissional e a data...</option>
+                <option value="">Selecciona el profesional y la fecha...</option>
             </select>
             <div class="custom-select-wrapper" id="custom-select-time-wrapper">
-                <div class="custom-select-trigger disabled" id="custom-select-time-trigger">Selecione o profissional e a data...</div>
+                <div class="custom-select-trigger disabled" id="custom-select-time-trigger">Selecciona el profesional y la fecha...</div>
                 <div class="custom-select-options" id="custom-select-time-options"></div>
             </div>
         </div>
@@ -1230,12 +1244,12 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
     <div id="cf-turnstile-container" style="margin-top: 1rem; display: flex; justify-content: center;"></div>
     
     <button class="btn-submit" type="submit" id="booking-submit-btn">
-        <span>Reservar Agora</span>
+        <span data-i18n="booking.submit">Reservar Ahora</span>
         <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
     </button>
     <div style="text-align: center; margin-top: 0.75rem;">
-        <button type="button" id="btn-view-appointments" style="background: transparent; border: none; color: var(--gold); font-size: 0.75rem; cursor: pointer; text-decoration: none; letter-spacing: 0.15em; text-transform: uppercase; font-family: var(--sans); font-weight: 600; padding: 0.5rem; transition: color 0.3s;" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--gold)'">
-            Meus Agendamentos
+        <button type="button" id="btn-view-appointments" data-i18n="booking.myAppointments" style="background: transparent; border: none; color: var(--gold); font-size: 0.75rem; cursor: pointer; text-decoration: none; letter-spacing: 0.15em; text-transform: uppercase; font-family: var(--sans); font-weight: 600; padding: 0.5rem; transition: color 0.3s;" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--gold)'">
+            Mis Citas
         </button>
     </div>
     <div id="booking-message" style="margin-top: 1rem; text-align: center; font-weight: 600; font-size: 0.9rem;"></div>
@@ -1250,31 +1264,31 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
 <div class="footer-brand-logo">
 <img src="logo branca amarelo.png" alt="Bier &amp; Barba" />
 </div>
-<p class="footer-brand-desc">Cortes impecáveis, barba alinhada e cerveja artesanal. A experiência completa para quem valoriza estilo e bons momentos.</p>
+<p class="footer-brand-desc" data-i18n="footer.desc">Cortes impecables, barba alineada y cerveza artesanal. La experiencia completa para quienes valoran el estilo y los buenos momentos.</p>
 <div class="footer-socials">
 <a href="#"><svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M9.778 21h4.444c3.121 0 4.682 0 5.803-.735a4.4 4.4 0 0 0 1.226-1.204c.749-1.1.749-2.633.749-5.697s0-4.597-.749-5.697a4.4 4.4 0 0 0-1.226-1.204c-.72-.473-1.622-.642-3.003-.702c-.659 0-1.226-.49-1.355-1.125A2.064 2.064 0 0 0 13.634 3h-3.268c-.988 0-1.839.685-2.033 1.636c-.129.635-.696 1.125-1.355 1.125c-1.38.06-2.282.23-3.003.702A4.4 4.4 0 0 0 2.75 7.667C2 8.767 2 10.299 2 13.364s0 4.596.749 5.697c.324.476.74.885 1.226 1.204C5.096 21 6.657 21 9.778 21M12 9.273c-2.301 0-4.167 1.831-4.167 4.09S9.7 17.456 12 17.456s4.167-1.832 4.167-4.091S14.3 9.273 12 9.273m0 1.636c-1.38 0-2.5 1.099-2.5 2.455c0 1.355 1.12 2.454 2.5 2.454s2.5-1.099 2.5-2.454s-1.12-2.455-2.5-2.455m4.722-.818c0-.452.373-.818.834-.818h1.11c.46 0 .834.366.834.818a.826.826 0 0 1-.833.818h-1.111a.826.826 0 0 1-.834-.818" fill="currentColor" fill-rule="evenodd"></path></svg></a>
 </div>
 </div>
 <div class="footer-col">
-<div class="footer-col-title">LINKS RÁPIDOS</div>
+<div class="footer-col-title" data-i18n="footer.quickLinks">ENLACES RÁPIDOS</div>
 <ul>
-<li><a href="#about">Nossa História</a></li>
-<li><a href="#services">Serviços</a></li>
-<li><a href="#gallery">Galeria</a></li>
-<li><a href="#testimonials">Depoimentos</a></li>
-<li><a href="#booking">Agendar Online</a></li>
+<li><a href="#about" data-i18n="nav.about">Nuestra Historia</a></li>
+<li><a href="#services" data-i18n="nav.services">Servicios</a></li>
+<li><a href="#gallery" data-i18n="nav.gallery">Galería</a></li>
+<li><a href="#testimonials" data-i18n="nav.testimonials">Testimonios</a></li>
+<li><a href="#booking" data-i18n="footer.bookOnline">Reservar Online</a></li>
 </ul>
 </div>
 <div class="footer-col">
-<div class="footer-col-title">SERVIÇOS</div>
+<div class="footer-col-title" data-i18n="footer.servicesTitle">SERVICIOS</div>
 <ul>
-<li><a href="#services">Corte Clássico</a></li>
-<li><a href="#services">Barba Premium</a></li>
-<li><a href="#services">Combo Bier &amp; Barba</a></li>
+<li><a href="#services" data-i18n="footer.svc1">Corte Clásico</a></li>
+<li><a href="#services" data-i18n="footer.svc2">Barba Premium</a></li>
+<li><a href="#services" data-i18n="footer.svc3">Combo Bier &amp; Barba</a></li>
 </ul>
 </div>
 <div class="footer-col">
-<div class="footer-col-title">VISITE-NOS</div>
+<div class="footer-col-title" data-i18n="footer.visitUs">VISÍTANOS</div>
 <div class="footer-contact-item">
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M12 2c-4.418 0-8 4.003-8 8.5c0 4.462 2.553 9.312 6.537 11.174a3.45 3.45 0 0 0 2.926 0C17.447 19.812 20 14.962 20 10.5C20 6.003 16.418 2 12 2m0 10a2 2 0 1 0 0-4a2 2 0 0 0 0 4" fill="currentColor" fill-rule="evenodd"></path></svg>
 <p>Rua da Cerveja, 742<br/>Centro, São Paulo - SP</p>
@@ -1285,15 +1299,15 @@ NOSSOS <span class="italic">Serviços</span><br/>PREMIUM
 </div>
 <div class="footer-contact-item">
 <svg aria-hidden="true" class="iconify" height="1em" width="1em" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><mask id="footerClock"><g fill="none"><path d="M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2s10 4.477 10 10" fill="#fff"></path><path clip-rule="evenodd" d="M12 7.25a.75.75 0 0 1 .75.75v3.69l2.28 2.28a.75.75 0 1 1-1.06 1.06l-2.5-2.5a.75.75 0 0 1-.22-.53V8a.75.75 0 0 1 .75-.75" fill="#000" fill-rule="evenodd"></path></g></mask></defs><path d="M0 0h24v24H0z" fill="currentColor" mask="url(#footerClock)"></path></svg>
-<p>Seg-Sáb: 9h - 18h<br/>Dom: Fechado</p>
+<p data-i18n-html="footer.hours">Lun-Sáb: 9h - 18h<br/>Dom: Cerrado</p>
 </div>
 </div>
 </div>
 <div class="footer-bottom">
-<p>Bier &amp; Barba © Todos os direitos reservados</p>
+<p data-i18n="footer.rights">Bier &amp; Barba © Todos los derechos reservados</p>
 <div class="footer-bottom-links">
-<a href="#">Política de Privacidade</a>
-<a href="#">Termos de Uso</a>
+<a href="#" data-i18n="footer.privacy">Política de Privacidad</a>
+<a href="#" data-i18n="footer.terms">Términos de Uso</a>
 </div>
 </div>
 </footer>
@@ -1383,6 +1397,514 @@ statsObserver.unobserve(el);
 });
 }, { threshold: 0.5 });
 statNumbers.forEach(el => statsObserver.observe(el));
+    // SISTEMA DE IDIOMAS (ES padrão ao carregar/recarregar)
+    const I18N = {
+        es: {
+            "meta.title": "Bier & Barba | Barbería Premium & Cerveza Artesanal",
+            "meta.desc": "Bier & Barba — Cortes impecables, barba alineada y cerveza artesanal. Una experiencia única para quienes valoran el estilo y los buenos momentos.",
+            "preloader.init": "INICIALIZANDO...",
+            "preloader.msgs": ["INICIALIZANDO...", "PREPARANDO AMBIENTE...", "CALENTANDO MÁQUINAS...", "EXTRAYENDO MALTA...", "LISTO."],
+            "nav.about": "Nuestra Historia",
+            "nav.services": "Servicios",
+            "nav.gallery": "Galería",
+            "nav.testimonials": "Testimonios",
+            "nav.cta": "Reservar Cita",
+            "hero.tag": "Barbería Premium & Cerveza Artesanal",
+            "hero.title": "<span>MÁS QUE UNA</span><span>BARBERÍA.</span><span class=\"title-stroke\">UN BRINDIS POR TU ESTILO.</span>",
+            "hero.desc": "Cortes impecables, barba alineada y la experiencia única de disfrutar una cerveza artesanal mientras cuidas tu estilo.",
+            "hero.ctaPrimary": "Reservar mi cita",
+            "hero.ctaSecondary": "Nuestros Servicios",
+            "hero.imgAlt": "Barbero profesional en acción en Bier y Barba",
+            "marquee.1": "Corte Clásico",
+            "marquee.2": "Barba Premium",
+            "marquee.3": "Cerveza Artesanal",
+            "marquee.4": "Experiencia Única",
+            "marquee.5": "Navaja Caliente",
+            "marquee.6": "Estilo & Sabor",
+            "marquee.7": "Ambiente Exclusivo",
+            "marquee.8": "Tradición & Craft",
+            "about.img1Alt": "Interior de Bier y Barba",
+            "about.img2Alt": "Herramientas de barbería artesanal",
+            "about.tag": "Nuestra Historia",
+            "about.title": "DONDE TRADICIÓN Y<br/><span class=\"italic\">Cerveza</span><br/>SE ENCUENTRAN",
+            "about.p1": "En Bier & Barba, creemos que cuidar tu imagen va mucho más allá de un simple corte. Creamos un espacio donde el estilo, la tradición y el sabor se encuentran. Aquí, cada detalle fue pensado para ofrecerte una experiencia completa: desde una atención personalizada hasta el placer de degustar una cerveza artesanal mientras te relajas.",
+            "about.p2": "Más que una barbería, somos un punto de encuentro para quienes valoran la calidad, el ambiente y la personalidad.",
+            "about.stat1": "Años de Experiencia",
+            "about.stat2": "Clientes Satisfechos",
+            "about.stat3": "Etiquetas de Cerveza",
+            "features.1.title": "EXPERIENCIA BIER",
+            "features.1.desc": "Una selección exclusiva de cervezas artesanales bien frías a tu disposición mientras cuidamos tu estilo.",
+            "features.2.title": "TRADICIÓN Y NAVAJA",
+            "features.2.desc": "El clásico ritual de barbería con navaja y toalla caliente, elevado por la comodidad de la modernidad.",
+            "features.3.title": "AMBIENTE PREMIUM",
+            "features.3.desc": "Un espacio pensado para tu relajación total. Privacidad, buena música y una atención excepcional.",
+            "services.tag": "Lo Que Ofrecemos",
+            "services.title": "NUESTROS <span class=\"italic\">Servicios</span><br/>PREMIUM",
+            "services.subtitle": "Cada servicio se ejecuta con precisión y cuidado, utilizando productos seleccionados y técnicas refinadas.",
+            "services.1.name": "CORTE CLÁSICO",
+            "services.1.desc": "Un corte preciso y con estilo, realizado por profesionales con experiencia, acompañado de una cerveza artesanal seleccionada para hacer tu visita aún más agradable.",
+            "services.2.name": "BARBA PREMIUM",
+            "services.2.desc": "Perfilado completo de barba con toalla caliente, navaja y acabado impecable — con derecho a una cerveza bien fría mientras te relajas.",
+            "services.3.name": "COMBO BIER & BARBA",
+            "services.3.desc": "Corte + barba + degustación especial de cerveza artesanal. La experiencia completa para quienes valoran el estilo y los buenos momentos.",
+            "services.4.name": "LIMPIEZA FACIAL",
+            "services.4.desc": "Limpieza facial profunda con productos de alta calidad para revitalizar y cuidar la salud de tu piel.",
+            "ctaMid.title": "¿LISTO PARA ELEVAR TU ESTILO?",
+            "ctaMid.btn": "Reservar ahora",
+            "gallery.tag": "Mucho Más Que Un Corte",
+            "gallery.title": "LA <span class=\"italic\">Experiencia</span> EN DETALLES",
+            "gallery.desc": "Aquí, cada cliente vive una experiencia. Ambiente acogedor, buena música, atención de alto nivel y una curaduría especial de cervezas artesanales. Porque el estilo también es saber disfrutar el momento.",
+            "gallery.1.alt": "Corte fade de precisión",
+            "gallery.1.label": "CORTE PRECISO",
+            "gallery.2.alt": "Modelado de barba artesanal",
+            "gallery.2.label": "BARBA ARTESANAL",
+            "gallery.3.alt": "Ritual de la toalla caliente",
+            "gallery.3.label": "RITUAL DE LA TOALLA",
+            "gallery.4.alt": "Ambiente de Bier y Barba",
+            "gallery.4.label": "LA EXPERIENCIA",
+            "gallery.5.alt": "Detalles de acabado",
+            "gallery.5.label": "TOQUES FINALES",
+            "testimonials.bg": "CLIENTES",
+            "testimonials.tag": "Testimonios",
+            "testimonials.title": "LO QUE NUESTROS <span class=\"italic\">Clientes</span> DICEN",
+            "testimonials.1.quote": "\"¡La mejor barbería de la ciudad! Atención increíble y la cerveza marca toda la diferencia. Ambiente de primera y los barberos son verdaderos artistas.\"",
+            "testimonials.1.since": "Cliente desde 2022",
+            "testimonials.2.quote": "\"Experiencia única. Salí con el look renovado y además descubrí una cerveza muy buena. El combo corte + barba + cerveza es imperdible. ¡Lo recomiendo muchísimo!\"",
+            "testimonials.2.since": "Cliente desde 2023",
+            "testimonials.3.quote": "\"He ido a barberías en todo el mundo, y Bier & Barba está entre las mejores. El ambiente, el cuidado y la cerveza artesanal crean algo especial. Me volví cliente fiel.\"",
+            "testimonials.3.since": "Cliente desde 2021",
+            "booking.imgAlt": "Silla de Bier y Barba",
+            "booking.tag": "Visita Bier & Barba",
+            "booking.title": "RESERVA TU <span class=\"italic\">Cita</span>",
+            "booking.fnameLabel": "Nombre",
+            "booking.fnamePlaceholder": "Tu nombre",
+            "booking.lnameLabel": "Apellido",
+            "booking.lnamePlaceholder": "Tu apellido",
+            "booking.emailLabel": "Correo electrónico",
+            "booking.emailPlaceholder": "tu@correo.com",
+            "booking.phoneLabel": "Teléfono",
+            "booking.serviceLabel": "Selecciona el Servicio",
+            "booking.staffLabel": "Selecciona el Profesional",
+            "booking.dateLabel": "Fecha",
+            "booking.datePlaceholder": "Selecciona una fecha...",
+            "booking.timeLabel": "Horario",
+            "booking.submit": "Reservar Ahora",
+            "booking.myAppointments": "Mis Citas",
+            "booking.loadingServices": "Cargando servicios...",
+            "booking.chooseService": "Elige un servicio...",
+            "booking.errorServices": "Error al cargar servicios",
+            "booking.selectServiceFirst": "Selecciona primero el servicio...",
+            "booking.loadingStaff": "Buscando profesionales...",
+            "booking.chooseStaff": "Elige un profesional...",
+            "booking.noStaff": "Ningún profesional disponible",
+            "booking.selectStaffFirst": "Selecciona el profesional primero...",
+            "booking.chooseDate": "Elige una fecha...",
+            "booking.selectStaffAndDate": "Selecciona el profesional y la fecha...",
+            "booking.loadingTimes": "Buscando horarios...",
+            "booking.closedDay": "Establecimiento cerrado este día",
+            "booking.staffClosedDay": "{name} no atiende este día",
+            "booking.chooseTime": "Elige un horario...",
+            "booking.noTimes": "Sin horarios disponibles",
+            "booking.errorTimes": "Error al cargar horarios",
+            "booking.processing": "Procesando reserva...",
+            "booking.success": "✓ ¡Reservado con éxito!",
+            "booking.submitError": "Error al reservar",
+            "footer.desc": "Cortes impecables, barba alineada y cerveza artesanal. La experiencia completa para quienes valoran el estilo y los buenos momentos.",
+            "footer.quickLinks": "ENLACES RÁPIDOS",
+            "footer.bookOnline": "Reservar Online",
+            "footer.servicesTitle": "SERVICIOS",
+            "footer.svc1": "Corte Clásico",
+            "footer.svc2": "Barba Premium",
+            "footer.svc3": "Combo Bier & Barba",
+            "footer.visitUs": "VISÍTANOS",
+            "footer.hours": "Lun-Sáb: 9h - 18h<br/>Dom: Cerrado",
+            "footer.rights": "Bier & Barba © Todos los derechos reservados",
+            "footer.privacy": "Política de Privacidad",
+            "footer.terms": "Términos de Uso",
+            "modal.title": "Mis Citas",
+            "modal.desc": "Consulta, modifica o cancela tus citas futuras.",
+            "modal.emailPlaceholder": "Ingresa tu correo registrado",
+            "modal.searchBtn": "Buscar",
+            "modal.editTitle": "Cambiar Fecha y Hora",
+            "modal.availableTimes": "Horarios Disponibles",
+            "modal.backBtn": "Volver",
+            "modal.saveBtn": "Guardar Cambio",
+            "modal.invalidEmail": "Ingresa un correo válido.",
+            "modal.noAppointments": "No se encontraron citas futuras para este correo.",
+            "modal.serviceFallback": "Servicio",
+            "modal.status.confirmed": "Confirmado",
+            "modal.status.pending": "Pendiente",
+            "modal.status.cancelled": "Cancelado",
+            "modal.editBtn": "Editar",
+            "modal.cancelBtn": "Cancelar",
+            "modal.searchError": "Error al buscar citas: {msg}",
+            "modal.cancelConfirm": "¿Estás seguro de que deseas cancelar esta cita? Esta acción no se puede deshacer.",
+            "modal.cancelError": "Error al cancelar",
+            "modal.allCancelled": "✓ Todas las citas fueron canceladas.",
+            "modal.selectCalendarDate": "Selecciona una fecha en el calendario",
+            "modal.staffUnavailable": "Profesional no disponible este día",
+            "modal.noSlotsForDay": "Sin horarios disponibles para este día",
+            "modal.loadError": "Error al cargar: {msg}",
+            "modal.updateError": "Error al cambiar horario",
+            "modal.updateSuccess": "✓ ¡Horario actualizado con éxito!",
+            "calendar.months": ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+            "calendar.days": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
+            "dateLocale": "es-ES"
+        },
+        pt: {
+            "meta.title": "Bier & Barba | Barbearia Premium & Cerveja Artesanal",
+            "meta.desc": "Bier & Barba — Cortes impecáveis, barba alinhada e cerveja artesanal. Uma experiência única para quem valoriza estilo e bons momentos.",
+            "preloader.init": "INICIALIZANDO...",
+            "preloader.msgs": ["INICIALIZANDO...", "PREPARANDO AMBIENTE...", "AQUECENDO MÁQUINAS...", "EXTRAINDO MALTE...", "PRONTO."],
+            "nav.about": "Nossa História",
+            "nav.services": "Serviços",
+            "nav.gallery": "Galeria",
+            "nav.testimonials": "Depoimentos",
+            "nav.cta": "Agendar Horário",
+            "hero.tag": "Barbearia Premium & Cerveja Artesanal",
+            "hero.title": "<span>MAIS QUE UMA</span><span>BARBEARIA.</span><span class=\"title-stroke\">UM BRINDE AO SEU ESTILO.</span>",
+            "hero.desc": "Cortes impecáveis, barba alinhada e a experiência única de apreciar uma cerveja artesanal enquanto cuida do visual.",
+            "hero.ctaPrimary": "Agendar meu horário",
+            "hero.ctaSecondary": "Nossos Serviços",
+            "hero.imgAlt": "Barbeiro profissional em ação na Bier e Barba",
+            "marquee.1": "Corte Clássico",
+            "marquee.2": "Barba Premium",
+            "marquee.3": "Cerveja Artesanal",
+            "marquee.4": "Experiência Única",
+            "marquee.5": "Navalha Quente",
+            "marquee.6": "Estilo & Sabor",
+            "marquee.7": "Ambiente Exclusivo",
+            "marquee.8": "Tradição & Craft",
+            "about.img1Alt": "Interior da Bier e Barba",
+            "about.img2Alt": "Ferramentas de barbearia artesanal",
+            "about.tag": "Nossa História",
+            "about.title": "ONDE TRADIÇÃO E<br/><span class=\"italic\">Cerveja</span><br/>SE ENCONTRAM",
+            "about.p1": "Na Bier & Barba, acreditamos que cuidar do visual vai muito além de um simples corte. Criamos um espaço onde estilo, tradição e sabor se encontram. Aqui, cada detalhe foi pensado para oferecer uma experiência completa: desde o atendimento personalizado até o prazer de degustar uma cerveja artesanal enquanto você relaxa.",
+            "about.p2": "Mais do que uma barbearia, somos um ponto de encontro para quem valoriza qualidade, ambiente e personalidade.",
+            "about.stat1": "Anos de Experiência",
+            "about.stat2": "Clientes Satisfeitos",
+            "about.stat3": "Rótulos de Cerveja",
+            "features.1.title": "EXPERIÊNCIA BIER",
+            "features.1.desc": "Uma seleção exclusiva de cervejas artesanais geladas à sua disposição enquanto cuidamos do seu estilo.",
+            "features.2.title": "TRADIÇÃO E NAVALHA",
+            "features.2.desc": "O clássico ritual de barbearia com navalha e toalha quente, elevado pelo conforto da modernidade.",
+            "features.3.title": "AMBIENTE PREMIUM",
+            "features.3.desc": "Um espaço pensado para o seu relaxamento total. Privacidade, boa música e atendimento excepcional.",
+            "services.tag": "O Que Oferecemos",
+            "services.title": "NOSSOS <span class=\"italic\">Serviços</span><br/>PREMIUM",
+            "services.subtitle": "Cada serviço é executado com precisão e cuidado, utilizando produtos selecionados e técnicas refinadas.",
+            "services.1.name": "CORTE CLÁSSICO",
+            "services.1.desc": "Um corte preciso e estiloso, feito por profissionais experientes, acompanhado de uma cerveja artesanal selecionada para tornar sua experiência ainda mais agradável.",
+            "services.2.name": "BARBA PREMIUM",
+            "services.2.desc": "Modelagem completa da barba com toalha quente, navalha e finalização impecável — com direito a uma cerveja gelada enquanto você relaxa.",
+            "services.3.name": "COMBO BIER & BARBA",
+            "services.3.desc": "Corte + barba + degustação especial de cerveja artesanal. A experiência completa para quem valoriza estilo e bons momentos.",
+            "services.4.name": "LIMPEZA FACIAL",
+            "services.4.desc": "Limpeza facial profunda com produtos de alta qualidade para revitalizar e cuidar da saúde da sua pele.",
+            "ctaMid.title": "PRONTO PARA ELEVAR SEU ESTILO?",
+            "ctaMid.btn": "Reservar agora",
+            "gallery.tag": "Muito Além do Corte",
+            "gallery.title": "A <span class=\"italic\">Experiência</span> EM DETALHES",
+            "gallery.desc": "Aqui, cada cliente vive uma experiência. Ambiente aconchegante, música de qualidade, atendimento de alto nível e uma curadoria especial de cervejas artesanais. Porque estilo também é saber aproveitar o momento.",
+            "gallery.1.alt": "Corte fade de precisão",
+            "gallery.1.label": "CORTE PRECISO",
+            "gallery.2.alt": "Modelagem de barba artesanal",
+            "gallery.2.label": "BARBA ARTESANAL",
+            "gallery.3.alt": "Ritual da toalha quente",
+            "gallery.3.label": "RITUAL DA TOALHA",
+            "gallery.4.alt": "Ambiente da Bier e Barba",
+            "gallery.4.label": "A EXPERIÊNCIA",
+            "gallery.5.alt": "Detalhes de finalização",
+            "gallery.5.label": "TOQUES FINAIS",
+            "testimonials.bg": "CLIENTES",
+            "testimonials.tag": "Depoimentos",
+            "testimonials.title": "O QUE NOSSOS <span class=\"italic\">Clientes</span> DIZEM",
+            "testimonials.1.quote": "\"Melhor barbearia da cidade! Atendimento incrível e a cerveja faz toda a diferença. Ambiente top e os barbeiros são verdadeiros artistas.\"",
+            "testimonials.1.since": "Cliente desde 2022",
+            "testimonials.2.quote": "\"Experiência única. Saí com o visual renovado e ainda descobri uma cerveja muito boa. O combo corte + barba + cerveja é imperdível. Recomendo demais!\"",
+            "testimonials.2.since": "Cliente desde 2023",
+            "testimonials.3.quote": "\"Já fui em barbearias no mundo todo, e a Bier & Barba está entre as melhores. O ambiente, o cuidado e a cerveja artesanal criam algo especial. Virei cliente fiel.\"",
+            "testimonials.3.since": "Cliente desde 2021",
+            "booking.imgAlt": "Cadeira da Bier e Barba",
+            "booking.tag": "Visite a Bier & Barba",
+            "booking.title": "AGENDE SEU <span class=\"italic\">Horário</span>",
+            "booking.fnameLabel": "Nome",
+            "booking.fnamePlaceholder": "Seu nome",
+            "booking.lnameLabel": "Sobrenome",
+            "booking.lnamePlaceholder": "Seu sobrenome",
+            "booking.emailLabel": "E-mail",
+            "booking.emailPlaceholder": "seu@email.com",
+            "booking.phoneLabel": "Telefone",
+            "booking.serviceLabel": "Selecione o Serviço",
+            "booking.staffLabel": "Selecione o Profissional",
+            "booking.dateLabel": "Data",
+            "booking.datePlaceholder": "Selecione uma data...",
+            "booking.timeLabel": "Horário",
+            "booking.submit": "Reservar Agora",
+            "booking.myAppointments": "Meus Agendamentos",
+            "booking.loadingServices": "Carregando serviços...",
+            "booking.chooseService": "Escolha um serviço...",
+            "booking.errorServices": "Erro ao carregar serviços",
+            "booking.selectServiceFirst": "Selecione primeiro o serviço...",
+            "booking.loadingStaff": "Buscando profissionais...",
+            "booking.chooseStaff": "Escolha um profissional...",
+            "booking.noStaff": "Nenhum profissional disponível",
+            "booking.selectStaffFirst": "Selecione o profissional primeiro...",
+            "booking.chooseDate": "Escolha uma data...",
+            "booking.selectStaffAndDate": "Selecione o profissional e a data...",
+            "booking.loadingTimes": "Buscando horários...",
+            "booking.closedDay": "Estabelecimento fechado neste dia",
+            "booking.staffClosedDay": "{name} não atende neste dia",
+            "booking.chooseTime": "Escolha um horário...",
+            "booking.noTimes": "Sem horários livres",
+            "booking.errorTimes": "Erro ao carregar horários",
+            "booking.processing": "Processando agendamento...",
+            "booking.success": "✓ Reservado com sucesso!",
+            "booking.submitError": "Erro ao agendar",
+            "footer.desc": "Cortes impecáveis, barba alinhada e cerveja artesanal. A experiência completa para quem valoriza estilo e bons momentos.",
+            "footer.quickLinks": "LINKS RÁPIDOS",
+            "footer.bookOnline": "Agendar Online",
+            "footer.servicesTitle": "SERVIÇOS",
+            "footer.svc1": "Corte Clássico",
+            "footer.svc2": "Barba Premium",
+            "footer.svc3": "Combo Bier & Barba",
+            "footer.visitUs": "VISITE-NOS",
+            "footer.hours": "Seg-Sáb: 9h - 18h<br/>Dom: Fechado",
+            "footer.rights": "Bier & Barba © Todos os direitos reservados",
+            "footer.privacy": "Política de Privacidade",
+            "footer.terms": "Termos de Uso",
+            "modal.title": "Meus Agendamentos",
+            "modal.desc": "Consulte, altere ou cancele seus agendamentos futuros.",
+            "modal.emailPlaceholder": "Digite seu e-mail cadastrado",
+            "modal.searchBtn": "Buscar",
+            "modal.editTitle": "Alterar Data e Hora",
+            "modal.availableTimes": "Horários Disponíveis",
+            "modal.backBtn": "Voltar",
+            "modal.saveBtn": "Salvar Alteração",
+            "modal.invalidEmail": "Informe um e-mail válido.",
+            "modal.noAppointments": "Nenhum agendamento futuro encontrado para este e-mail.",
+            "modal.serviceFallback": "Serviço",
+            "modal.status.confirmed": "Confirmado",
+            "modal.status.pending": "Pendente",
+            "modal.status.cancelled": "Cancelado",
+            "modal.editBtn": "Editar",
+            "modal.cancelBtn": "Cancelar",
+            "modal.searchError": "Erro ao buscar agendamentos: {msg}",
+            "modal.cancelConfirm": "Tem certeza que deseja cancelar este agendamento? Esta ação não pode ser desfeita.",
+            "modal.cancelError": "Erro ao cancelar",
+            "modal.allCancelled": "✓ Todos os agendamentos foram cancelados.",
+            "modal.selectCalendarDate": "Selecione uma data no calendário",
+            "modal.staffUnavailable": "Profissional indisponível neste dia",
+            "modal.noSlotsForDay": "Sem horários livres para este dia",
+            "modal.loadError": "Erro ao carregar: {msg}",
+            "modal.updateError": "Erro ao alterar horário",
+            "modal.updateSuccess": "✓ Horário atualizado com sucesso!",
+            "calendar.months": ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"],
+            "calendar.days": ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+            "dateLocale": "pt-BR"
+        },
+        en: {
+            "meta.title": "Bier & Barba | Premium Barbershop & Craft Beer",
+            "meta.desc": "Bier & Barba — Impeccable haircuts, sharp beard grooming, and craft beer. A unique experience for those who value style and good times.",
+            "preloader.init": "INITIALIZING...",
+            "preloader.msgs": ["INITIALIZING...", "SETTING THE MOOD...", "WARMING UP CLIPPERS...", "POURING CRAFT BEER...", "READY."],
+            "nav.about": "Our Story",
+            "nav.services": "Services",
+            "nav.gallery": "Gallery",
+            "nav.testimonials": "Testimonials",
+            "nav.cta": "Book Appointment",
+            "hero.tag": "Premium Barbershop & Craft Beer",
+            "hero.title": "<span>MORE THAN A</span><span>BARBERSHOP.</span><span class=\"title-stroke\">A TOAST TO YOUR STYLE.</span>",
+            "hero.desc": "Impeccable haircuts, sharp beard grooming, and the unique experience of enjoying a craft beer while you elevate your look.",
+            "hero.ctaPrimary": "Book my appointment",
+            "hero.ctaSecondary": "Our Services",
+            "hero.imgAlt": "Professional barber in action at Bier & Barba",
+            "marquee.1": "Classic Cut",
+            "marquee.2": "Premium Beard",
+            "marquee.3": "Craft Beer",
+            "marquee.4": "Unique Experience",
+            "marquee.5": "Hot Razor",
+            "marquee.6": "Style & Flavor",
+            "marquee.7": "Exclusive Lounge",
+            "marquee.8": "Tradition & Craft",
+            "about.img1Alt": "Bier & Barba interior",
+            "about.img2Alt": "Artisanal barbershop tools",
+            "about.tag": "Our Story",
+            "about.title": "WHERE TRADITION &<br/><span class=\"italic\">Craft Beer</span><br/>MEET",
+            "about.p1": "At Bier & Barba, we believe grooming goes far beyond a simple haircut. We created a space where style, tradition, and flavor come together. Here, every detail is designed to offer a complete experience: from personalized service to the pleasure of savoring a craft beer while you unwind.",
+            "about.p2": "More than a barbershop, we are a gathering place for those who value quality, atmosphere, and personality.",
+            "about.stat1": "Years of Experience",
+            "about.stat2": "Satisfied Clients",
+            "about.stat3": "Beer Labels",
+            "features.1.title": "BIER EXPERIENCE",
+            "features.1.desc": "An exclusive selection of ice-cold craft beers at your disposal while we take care of your style.",
+            "features.2.title": "TRADITION & RAZOR",
+            "features.2.desc": "The classic barbershop ritual with straight razor and hot towel, elevated by modern comfort.",
+            "features.3.title": "PREMIUM ATMOSPHERE",
+            "features.3.desc": "A space designed for your total relaxation. Privacy, great music, and exceptional service.",
+            "services.tag": "What We Offer",
+            "services.title": "OUR <span class=\"italic\">Premium</span><br/>SERVICES",
+            "services.subtitle": "Every service is performed with precision and care, using curated products and refined techniques.",
+            "services.1.name": "CLASSIC HAIRCUT",
+            "services.1.desc": "A precise, stylish haircut by experienced professionals, paired with a selected craft beer to make your visit even more enjoyable.",
+            "services.2.name": "PREMIUM BEARD",
+            "services.2.desc": "Complete beard sculpting with hot towel, straight razor, and an impeccable finish — with an ice-cold beer while you relax.",
+            "services.3.name": "BIER & BARBA COMBO",
+            "services.3.desc": "Haircut + beard + special craft beer tasting. The complete experience for those who appreciate style and great moments.",
+            "services.4.name": "FACIAL CLEANSING",
+            "services.4.desc": "Deep facial cleansing with high-quality products to revitalize and care for your skin's health.",
+            "ctaMid.title": "READY TO ELEVATE YOUR STYLE?",
+            "ctaMid.btn": "Book now",
+            "gallery.tag": "Much More Than A Cut",
+            "gallery.title": "THE <span class=\"italic\">Experience</span> IN DETAIL",
+            "gallery.desc": "Here, every client lives an experience. Cozy atmosphere, great music, top-tier service, and a special curation of craft beers. Because style is also knowing how to enjoy the moment.",
+            "gallery.1.alt": "Precision fade haircut",
+            "gallery.1.label": "PRECISION CUT",
+            "gallery.2.alt": "Artisanal beard styling",
+            "gallery.2.label": "ARTISANAL BEARD",
+            "gallery.3.alt": "Hot towel ritual",
+            "gallery.3.label": "HOT TOWEL RITUAL",
+            "gallery.4.alt": "Bier & Barba atmosphere",
+            "gallery.4.label": "THE EXPERIENCE",
+            "gallery.5.alt": "Finishing touches",
+            "gallery.5.label": "FINAL TOUCHES",
+            "testimonials.bg": "CLIENTS",
+            "testimonials.tag": "Testimonials",
+            "testimonials.title": "WHAT OUR <span class=\"italic\">Clients</span> SAY",
+            "testimonials.1.quote": "\"Best barbershop in town! Incredible service and the beer makes all the difference. Top-notch atmosphere and the barbers are true artists.\"",
+            "testimonials.1.since": "Client since 2022",
+            "testimonials.2.quote": "\"Unique experience. Left with a fresh look and even discovered a great beer. The haircut + beard + beer combo is a must. Highly recommend!\"",
+            "testimonials.2.since": "Client since 2023",
+            "testimonials.3.quote": "\"I've been to barbershops all over the world, and Bier & Barba is among the best. The vibe, the care, and the craft beer create something special. Became a loyal client.\"",
+            "testimonials.3.since": "Client since 2021",
+            "booking.imgAlt": "Bier & Barba chair",
+            "booking.tag": "Visit Bier & Barba",
+            "booking.title": "BOOK YOUR <span class=\"italic\">Appointment</span>",
+            "booking.fnameLabel": "First Name",
+            "booking.fnamePlaceholder": "Your first name",
+            "booking.lnameLabel": "Last Name",
+            "booking.lnamePlaceholder": "Your last name",
+            "booking.emailLabel": "Email",
+            "booking.emailPlaceholder": "your@email.com",
+            "booking.phoneLabel": "Phone",
+            "booking.serviceLabel": "Select Service",
+            "booking.staffLabel": "Select Barber",
+            "booking.dateLabel": "Date",
+            "booking.datePlaceholder": "Select a date...",
+            "booking.timeLabel": "Time",
+            "booking.submit": "Book Now",
+            "booking.myAppointments": "My Appointments",
+            "booking.loadingServices": "Loading services...",
+            "booking.chooseService": "Choose a service...",
+            "booking.errorServices": "Error loading services",
+            "booking.selectServiceFirst": "Select a service first...",
+            "booking.loadingStaff": "Finding barbers...",
+            "booking.chooseStaff": "Choose a barber...",
+            "booking.noStaff": "No barbers available",
+            "booking.selectStaffFirst": "Select a barber first...",
+            "booking.chooseDate": "Choose a date...",
+            "booking.selectStaffAndDate": "Select barber and date...",
+            "booking.loadingTimes": "Finding available times...",
+            "booking.closedDay": "Closed on this day",
+            "booking.staffClosedDay": "{name} is unavailable on this day",
+            "booking.chooseTime": "Choose a time...",
+            "booking.noTimes": "No available times",
+            "booking.errorTimes": "Error loading times",
+            "booking.processing": "Processing booking...",
+            "booking.success": "✓ Booked successfully!",
+            "booking.submitError": "Error booking appointment",
+            "footer.desc": "Impeccable haircuts, sharp beard grooming, and craft beer. The complete experience for those who value style and good times.",
+            "footer.quickLinks": "QUICK LINKS",
+            "footer.bookOnline": "Book Online",
+            "footer.servicesTitle": "SERVICES",
+            "footer.svc1": "Classic Haircut",
+            "footer.svc2": "Premium Beard",
+            "footer.svc3": "Bier & Barba Combo",
+            "footer.visitUs": "VISIT US",
+            "footer.hours": "Mon-Sat: 9am - 6pm<br/>Sun: Closed",
+            "footer.rights": "Bier & Barba © All rights reserved",
+            "footer.privacy": "Privacy Policy",
+            "footer.terms": "Terms of Use",
+            "modal.title": "My Appointments",
+            "modal.desc": "View, reschedule, or cancel your upcoming appointments.",
+            "modal.emailPlaceholder": "Enter your registered email",
+            "modal.searchBtn": "Search",
+            "modal.editTitle": "Change Date & Time",
+            "modal.availableTimes": "Available Times",
+            "modal.backBtn": "Back",
+            "modal.saveBtn": "Save Changes",
+            "modal.invalidEmail": "Please enter a valid email address.",
+            "modal.noAppointments": "No upcoming appointments found for this email.",
+            "modal.serviceFallback": "Service",
+            "modal.status.confirmed": "Confirmed",
+            "modal.status.pending": "Pending",
+            "modal.status.cancelled": "Cancelled",
+            "modal.editBtn": "Edit",
+            "modal.cancelBtn": "Cancel",
+            "modal.searchError": "Error searching appointments: {msg}",
+            "modal.cancelConfirm": "Are you sure you want to cancel this appointment? This action cannot be undone.",
+            "modal.cancelError": "Error cancelling",
+            "modal.allCancelled": "✓ All appointments have been cancelled.",
+            "modal.selectCalendarDate": "Select a date on the calendar",
+            "modal.staffUnavailable": "Barber unavailable on this day",
+            "modal.noSlotsForDay": "No available times for this day",
+            "modal.loadError": "Error loading: {msg}",
+            "modal.updateError": "Error updating time",
+            "modal.updateSuccess": "✓ Time updated successfully!",
+            "calendar.months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+            "calendar.days": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+            "dateLocale": "en-US"
+        }
+    };
+
+    let currentLang = 'es';
+    window.getLang = () => currentLang;
+    window.t = (key, vars) => {
+        const dict = I18N[currentLang] || I18N.es;
+        let val = dict[key] !== undefined ? dict[key] : (I18N.es[key] !== undefined ? I18N.es[key] : key);
+        if (vars && typeof val === 'string') {
+            Object.keys(vars).forEach(k => {
+                val = val.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]);
+            });
+        }
+        return val;
+    };
+
+    window.setLanguage = (lang) => {
+        if (!I18N[lang]) lang = 'es';
+        currentLang = lang;
+        document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+        document.title = window.t('meta.title');
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', window.t('meta.desc'));
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            el.textContent = window.t(el.getAttribute('data-i18n'));
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+            el.innerHTML = window.t(el.getAttribute('data-i18n-html'));
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            el.setAttribute('placeholder', window.t(el.getAttribute('data-i18n-placeholder')));
+        });
+        document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+            el.setAttribute('alt', window.t(el.getAttribute('data-i18n-alt')));
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            const isActive = btn.getAttribute('data-lang') === lang;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+
+        if (typeof window.onLanguageChange === 'function') {
+            window.onLanguageChange(lang);
+        }
+    };
+
+    // Garante inicialização automática em espanhol ao carregar/recarregar
+    window.setLanguage('es');
+
     // LÓGICA DO PRELOADER
     const progressBar = document.getElementById('progress-bar');
     const percentageText = document.getElementById('percentage-text');
@@ -1390,17 +1912,12 @@ statNumbers.forEach(el => statsObserver.observe(el));
     const preloader = document.getElementById('preloader');
     
     let progress = 0;
-    const loadingMessages = [
-        "INICIALIZANDO...",
-        "PREPARANDO AMBIENTE...",
-        "AQUECENDO MÁQUINAS...",
-        "EXTRAINDO MALTE...",
-        "PRONTO."
-    ];
 
     const interval = setInterval(() => {
+        const loadingMessages = window.t('preloader.msgs');
         progress += Math.floor(Math.random() * 8) + 1;
         
+        if(progress <= 15) statusText.innerText = loadingMessages[0];
         if(progress > 15 && progress < 45) statusText.innerText = loadingMessages[1];
         if(progress > 45 && progress < 75) statusText.innerText = loadingMessages[2];
         if(progress > 75 && progress < 95) statusText.innerText = loadingMessages[3];
@@ -1432,12 +1949,12 @@ statNumbers.forEach(el => statsObserver.observe(el));
         
         <!-- Tela de Busca e Listagem -->
         <div id="modal-view-search">
-            <h3 class="appointments-modal-title">Meus Agendamentos</h3>
-            <p class="appointments-modal-desc">Consulte, altere ou cancele seus agendamentos futuros.</p>
+            <h3 class="appointments-modal-title" data-i18n="modal.title">Mis Citas</h3>
+            <p class="appointments-modal-desc" data-i18n="modal.desc">Consulta, modifica o cancela tus citas futuras.</p>
             
             <div class="manage-search-row">
-                <input type="email" id="modal-search-email" placeholder="Digite seu e-mail cadastrado" autocomplete="off" spellcheck="false">
-                <button type="button" class="manage-search-btn" id="modal-search-btn">Buscar</button>
+                <input type="email" id="modal-search-email" placeholder="Ingresa tu correo registrado" data-i18n-placeholder="modal.emailPlaceholder" autocomplete="off" spellcheck="false">
+                <button type="button" class="manage-search-btn" id="modal-search-btn" data-i18n="modal.searchBtn">Buscar</button>
             </div>
             
             <div id="modal-search-results" class="appt-list">
@@ -1451,19 +1968,19 @@ statNumbers.forEach(el => statsObserver.observe(el));
                 <button type="button" class="custom-calendar-nav-btn" id="modal-edit-back-btn" style="width: 32px; height: 32px; padding: 0;">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
                 </button>
-                <h3 class="appointments-modal-title" style="margin: 0; font-size: 1.25rem;">Alterar Data e Hora</h3>
+                <h3 class="appointments-modal-title" style="margin: 0; font-size: 1.25rem;" data-i18n="modal.editTitle">Cambiar Fecha y Hora</h3>
             </div>
             
             <div id="modal-edit-calendar" class="modal-calendar-container"></div>
             
             <div style="margin-bottom: 1.5rem;">
-                <label style="display: block; font-size: 0.65rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Horários Disponíveis</label>
+                <label data-i18n="modal.availableTimes" style="display: block; font-size: 0.65rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Horarios Disponibles</label>
                 <div id="modal-edit-slots" class="edit-slots-grid"></div>
             </div>
             
             <div style="display: flex; gap: 0.75rem;">
-                <button type="button" class="appt-action-btn edit" id="modal-edit-cancel-btn" style="flex: 1; text-align: center; justify-content: center;">Voltar</button>
-                <button type="button" class="manage-search-btn" id="modal-edit-save-btn" style="flex: 1; text-align: center; justify-content: center;" disabled>Salvar Alteração</button>
+                <button type="button" class="appt-action-btn edit" id="modal-edit-cancel-btn" data-i18n="modal.backBtn" style="flex: 1; text-align: center; justify-content: center;">Volver</button>
+                <button type="button" class="manage-search-btn" id="modal-edit-save-btn" data-i18n="modal.saveBtn" style="flex: 1; text-align: center; justify-content: center;" disabled>Guardar Cambio</button>
             </div>
             
             <div id="modal-edit-feedback" style="margin-top: 1rem; text-align: center; font-size: 0.9rem; font-weight: 600;"></div>
@@ -1638,7 +2155,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
         const { data: servicesData } = await supabaseClient.from('services').select('*').eq('tenant_id', TENANT_ID).eq('is_active', true).is('deleted_at', null);
         services = servicesData;
         
-        serviceSelect.innerHTML = '<option value="">Escolha um serviço...</option>';
+        serviceSelect.innerHTML = `<option value="">${window.t('booking.chooseService')}</option>`;
         services.forEach(svc => {
             const opt = document.createElement('option');
             opt.value = svc.id;
@@ -1646,10 +2163,10 @@ statNumbers.forEach(el => statsObserver.observe(el));
             serviceSelect.appendChild(opt);
         });
         
-        updateCustomDropdown(serviceSelect, serviceWrapper, serviceTrigger, serviceOptions, "Escolha um serviço...");
+        updateCustomDropdown(serviceSelect, serviceWrapper, serviceTrigger, serviceOptions, window.t('booking.chooseService'));
     } catch (e) { 
         console.error(e); 
-        serviceTrigger.textContent = "Erro ao carregar serviços";
+        serviceTrigger.textContent = window.t('booking.errorServices');
     }
 
     // Eventos
@@ -1658,20 +2175,20 @@ statNumbers.forEach(el => statsObserver.observe(el));
         selectedService = services.find(s => s.id === val) || null;
         selectedStaff = null;
         
-        staffSelect.innerHTML = '<option value="">Selecione primeiro o serviço...</option>';
+        staffSelect.innerHTML = `<option value="">${window.t('booking.selectServiceFirst')}</option>`;
         staffSelect.disabled = true;
         resetDateAndCalendar();
         
-        updateCustomDropdown(serviceSelect, serviceWrapper, serviceTrigger, serviceOptions, "Escolha um serviço...");
-        updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, "Selecione primeiro o serviço...");
+        updateCustomDropdown(serviceSelect, serviceWrapper, serviceTrigger, serviceOptions, window.t('booking.chooseService'));
+        updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, window.t('booking.selectServiceFirst'));
         
         if (selectedService) {
-            staffTrigger.textContent = "Buscando profissionais...";
+            staffTrigger.textContent = window.t('booking.loadingStaff');
             try {
                 const { data: staffData } = await supabaseClient.from('staff_services').select(`staff:staff_id ( id, name, is_active, deleted_at )`).eq('service_id', selectedService.id).eq('tenant_id', TENANT_ID);
                 staffList = staffData.map(item => item.staff).filter(s => s && s.is_active && !s.deleted_at);
                 
-                staffSelect.innerHTML = staffList.length ? '<option value="">Escolha um profissional...</option>' : '<option value="">Nenhum profissional disponível</option>';
+                staffSelect.innerHTML = staffList.length ? `<option value="">${window.t('booking.chooseStaff')}</option>` : `<option value="">${window.t('booking.noStaff')}</option>`;
                 staffList.forEach(stf => {
                     const opt = document.createElement('option');
                     opt.value = stf.id;
@@ -1682,7 +2199,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
             } catch (e) { 
                 console.error(e); 
             } finally {
-                updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, "Escolha um profissional...");
+                updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, window.t('booking.chooseStaff'));
             }
         }
     });
@@ -1692,11 +2209,11 @@ statNumbers.forEach(el => statsObserver.observe(el));
         selectedStaff = staffList.find(s => s.id === val) || null;
         resetDateAndCalendar();
         
-        updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, "Escolha um profissional...");
+        updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, window.t('booking.chooseStaff'));
         
         if (selectedStaff) {
             dateInput.disabled = false;
-            dateInput.placeholder = 'Escolha uma data...';
+            dateInput.placeholder = window.t('booking.chooseDate');
         }
     });
 
@@ -1704,13 +2221,13 @@ statNumbers.forEach(el => statsObserver.observe(el));
         selectedDateStr = '';
         dateInput.value = '';
         dateInput.disabled = true;
-        dateInput.placeholder = 'Selecione o profissional primeiro...';
+        dateInput.placeholder = window.t('booking.selectStaffFirst');
         calendarPopover.classList.remove('active');
         
-        timeSelect.innerHTML = '<option value="">Selecione o profissional e a data...</option>';
+        timeSelect.innerHTML = `<option value="">${window.t('booking.selectStaffAndDate')}</option>`;
         timeSelect.disabled = true;
         
-        updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, "Selecione o profissional e a data...");
+        updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, window.t('booking.selectStaffAndDate'));
     }
 
     dateInput.addEventListener('click', (e) => {
@@ -1725,7 +2242,8 @@ statNumbers.forEach(el => statsObserver.observe(el));
 
     function renderCustomCalendar() {
         const month = viewDate.getMonth(), year = viewDate.getFullYear();
-        const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+        const monthNames = window.t('calendar.months');
+        const dayNames = window.t('calendar.days');
         const firstDay = new Date(year, month, 1).getDay();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
         const nowParts = getNowInTimezoneParts(timezone);
@@ -1738,7 +2256,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
                 <button type="button" class="custom-calendar-nav-btn" id="cust-cal-next">&gt;</button>
             </div>
             <div class="custom-calendar-grid">
-                <div class="custom-calendar-day-label">Dom</div><div class="custom-calendar-day-label">Seg</div><div class="custom-calendar-day-label">Ter</div><div class="custom-calendar-day-label">Qua</div><div class="custom-calendar-day-label">Qui</div><div class="custom-calendar-day-label">Sex</div><div class="custom-calendar-day-label">Sáb</div>
+                ${dayNames.map(d => `<div class="custom-calendar-day-label">${d}</div>`).join('')}
                 ${Array(firstDay).fill('<div class="custom-calendar-day disabled"></div>').join('')}
                 ${Array.from({length: daysInMonth}, (_, i) => {
                     const day = i + 1;
@@ -1760,10 +2278,10 @@ statNumbers.forEach(el => statsObserver.observe(el));
         calendarPopover.classList.remove('active');
         const parts = dStr.split('-');
         dateInput.value = `${parts[2]}/${parts[1]}/${parts[0]}`;
-        timeSelect.innerHTML = '<option value="">Buscando horários...</option>';
+        timeSelect.innerHTML = `<option value="">${window.t('booking.loadingTimes')}</option>`;
         timeSelect.disabled = true;
         
-        updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, "Buscando horários...");
+        updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, window.t('booking.loadingTimes'));
         
         await updateAvailableTimes();
     }
@@ -1780,15 +2298,16 @@ statNumbers.forEach(el => statsObserver.observe(el));
             const bh = bhRes.data, sh = shRes.data, appointments = (appRes.data || []).filter(app => app.status !== 'cancelled');
             
             if (!bh || bh.is_closed) {
-                timeSelect.innerHTML = '<option value="">Estabelecimento fechado neste dia</option>';
+                timeSelect.innerHTML = `<option value="">${window.t('booking.closedDay')}</option>`;
                 timeSelect.disabled = true;
-                updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, "Estabelecimento fechado neste dia");
+                updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, window.t('booking.closedDay'));
                 return;
             }
             if (sh && sh.is_closed) {
-                timeSelect.innerHTML = `<option value="">${selectedStaff.name} não atende neste dia</option>`;
+                const msg = window.t('booking.staffClosedDay', { name: selectedStaff.name });
+                timeSelect.innerHTML = `<option value="">${msg}</option>`;
                 timeSelect.disabled = true;
-                updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, `${selectedStaff.name} não atende neste dia`);
+                updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, msg);
                 return;
             }
             
@@ -1825,10 +2344,10 @@ statNumbers.forEach(el => statsObserver.observe(el));
                 current = new Date(current.getTime() + 30 * 60000);
             }
             
-            timeSelect.innerHTML = slots.length ? '<option value="">Escolha um horário...</option>' + slots.map(s => `<option value="${s}">${s}</option>`).join('') : '<option value="">Sem horários livres</option>';
+            timeSelect.innerHTML = slots.length ? `<option value="">${window.t('booking.chooseTime')}</option>` + slots.map(s => `<option value="${s}">${s}</option>`).join('') : `<option value="">${window.t('booking.noTimes')}</option>`;
             timeSelect.disabled = !slots.length;
             
-            updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, "Escolha um horário...");
+            updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, window.t('booking.chooseTime'));
             
             if (window.turnstile && !turnstileRendered) {
                 window.turnstile.render('#cf-turnstile-container', { sitekey: '0x4AAAAAADQxpMsRW9zFdvyn', callback: (token) => turnstileToken = token });
@@ -1836,7 +2355,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
             }
         } catch (e) { 
             console.error(e); 
-            timeTrigger.textContent = "Erro ao carregar horários";
+            timeTrigger.textContent = window.t('booking.errorTimes');
         }
     }
 
@@ -1844,7 +2363,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
         e.preventDefault();
         
         messageDiv.style.color = 'var(--white)';
-        messageDiv.innerHTML = 'Processando agendamento...';
+        messageDiv.innerHTML = window.t('booking.processing');
         submitBtn.disabled = true;
 
         const startISO = convertToISOInTimezone(selectedDateStr, timeSelect.value, timezone);
@@ -1859,18 +2378,18 @@ statNumbers.forEach(el => statsObserver.observe(el));
                     customer_email: document.getElementById('booking-email').value, customer_phone: document.getElementById('booking-phone').value, turnstile_token: turnstileToken
                 })
             });
-            if (!response.ok) throw new Error("Erro ao agendar");
+            if (!response.ok) throw new Error(window.t('booking.submitError'));
             
             messageDiv.style.color = '#a3cf9a';
-            messageDiv.innerHTML = '✓ Reservado com sucesso!';
+            messageDiv.innerHTML = window.t('booking.success');
             form.reset(); 
             resetDateAndCalendar();
             
             // Reseta seleções e gatilhos customizados
             selectedService = null;
             selectedStaff = null;
-            updateCustomDropdown(serviceSelect, serviceWrapper, serviceTrigger, serviceOptions, "Escolha um serviço...");
-            updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, "Selecione primeiro o serviço...");
+            updateCustomDropdown(serviceSelect, serviceWrapper, serviceTrigger, serviceOptions, window.t('booking.chooseService'));
+            updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, window.t('booking.selectServiceFirst'));
             if (window.turnstile) window.turnstile.reset();
             turnstileToken = '';
         } catch (err) { 
@@ -1951,7 +2470,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
     async function searchAppointments() {
         const email = searchEmailInput.value.trim().toLowerCase();
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            searchResultsDiv.innerHTML = '<div style="text-align:center; padding:1.5rem; color:#ff6b6b; font-size:0.85rem;">Informe um e-mail válido.</div>';
+            searchResultsDiv.innerHTML = `<div style="text-align:center; padding:1.5rem; color:#ff6b6b; font-size:0.85rem;">${window.t('modal.invalidEmail')}</div>`;
             return;
         }
 
@@ -1973,7 +2492,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
             if (error) throw error;
 
             if (!data || data.length === 0) {
-                searchResultsDiv.innerHTML = '<div style="text-align:center; padding:1.5rem; color:var(--gray); font-size:0.85rem;">Nenhum agendamento futuro encontrado para este e-mail.</div>';
+                searchResultsDiv.innerHTML = `<div style="text-align:center; padding:1.5rem; color:var(--gray); font-size:0.85rem;">${window.t('modal.noAppointments')}</div>`;
                 return;
             }
 
@@ -1991,7 +2510,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
                     if (!svcMap[as.appointment_id]) svcMap[as.appointment_id] = [];
                     svcMap[as.appointment_id].push({
                         id: as.service_id,
-                        name: as.services?.name || 'Serviço',
+                        name: as.services?.name || window.t('modal.serviceFallback'),
                         duration: as.services?.duration_minutes || 30
                     });
                 });
@@ -2004,10 +2523,15 @@ statNumbers.forEach(el => statsObserver.observe(el));
                 const staffName = app.staff?.name || 'N/A';
 
                 const dateObj = new Date(app.start_time);
-                const dateStr = dateObj.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: timezone });
-                const timeStr = dateObj.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: timezone });
+                const dateLocale = window.t('dateLocale');
+                const dateStr = dateObj.toLocaleDateString(dateLocale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: timezone });
+                const timeStr = dateObj.toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit', timeZone: timezone });
 
-                const statusMap = { 'confirmed': 'Confirmado', 'pending': 'Pendente', 'cancelled': 'Cancelado' };
+                const statusMap = {
+                    'confirmed': window.t('modal.status.confirmed'),
+                    'pending': window.t('modal.status.pending'),
+                    'cancelled': window.t('modal.status.cancelled')
+                };
                 const displayStatus = statusMap[app.status] || app.status;
                 const statusClass = app.status === 'confirmed' ? 'confirmed' : 'pending';
 
@@ -2037,11 +2561,11 @@ statNumbers.forEach(el => statsObserver.observe(el));
                     <div class="appt-card-actions">
                         <button type="button" class="appt-action-btn edit" onclick="window._slottyModalEditAppt('${app.id}', '${app.staff_id}', ${duration}, '${serviceIdsStr}')">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                            Editar
+                            ${window.t('modal.editBtn')}
                         </button>
                         <button type="button" class="appt-action-btn cancel" onclick="window._slottyModalCancelAppt('${app.id}')">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                            Cancelar
+                            ${window.t('modal.cancelBtn')}
                         </button>
                     </div>
                 </div>`;
@@ -2049,7 +2573,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
 
         } catch (err) {
             console.error(err);
-            searchResultsDiv.innerHTML = `<div style="text-align:center; padding:1.5rem; color:#ff6b6b; font-size:0.85rem;">Erro ao buscar agendamentos: ${escapeHTML(err.message)}</div>`;
+            searchResultsDiv.innerHTML = `<div style="text-align:center; padding:1.5rem; color:#ff6b6b; font-size:0.85rem;">${escapeHTML(window.t('modal.searchError', { msg: err.message }))}</div>`;
         } finally {
             searchBtn.disabled = false;
         }
@@ -2065,7 +2589,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
 
     // Ações de Cancelamento e Edição Global
     window._slottyModalCancelAppt = async function(id) {
-        if (!confirm("Tem certeza que deseja cancelar este agendamento? Esta ação não pode ser desfeita.")) return;
+        if (!confirm(window.t('modal.cancelConfirm'))) return;
         
         const card = document.getElementById(`appt-card-${id}`);
         const originalHtml = card.innerHTML;
@@ -2088,7 +2612,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
             });
 
             const result = await response.json();
-            if (!response.ok) throw new Error(result.error || 'Erro ao cancelar');
+            if (!response.ok) throw new Error(result.error || window.t('modal.cancelError'));
 
             card.style.transition = 'all 0.4s ease';
             card.style.opacity = '0';
@@ -2096,12 +2620,12 @@ statNumbers.forEach(el => statsObserver.observe(el));
             setTimeout(() => {
                 card.remove();
                 if (searchResultsDiv.querySelectorAll('.appt-card').length === 0) {
-                    searchResultsDiv.innerHTML = '<div style="text-align:center; padding:2rem; color:#a3cf9a; font-size:0.85rem;">✓ Todos os agendamentos foram cancelados.</div>';
+                    searchResultsDiv.innerHTML = `<div style="text-align:center; padding:2rem; color:#a3cf9a; font-size:0.85rem;">${window.t('modal.allCancelled')}</div>`;
                 }
             }, 400);
 
         } catch (err) {
-            alert("Erro ao cancelar: " + err.message);
+            alert(window.t('modal.cancelError') + ": " + err.message);
             card.innerHTML = originalHtml;
         }
     };
@@ -2127,7 +2651,8 @@ statNumbers.forEach(el => statsObserver.observe(el));
     function renderModalEditCalendar() {
         const month = modalEditState.viewDate.getMonth();
         const year = modalEditState.viewDate.getFullYear();
-        const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+        const monthNames = window.t('calendar.months');
+        const dayNames = window.t('calendar.days');
         
         const firstDay = new Date(year, month, 1).getDay();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -2144,7 +2669,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
                 </div>
             </div>
             <div class="custom-calendar-grid">
-                <div class="custom-calendar-day-label">Dom</div><div class="custom-calendar-day-label">Seg</div><div class="custom-calendar-day-label">Ter</div><div class="custom-calendar-day-label">Qua</div><div class="custom-calendar-day-label">Qui</div><div class="custom-calendar-day-label">Sex</div><div class="custom-calendar-day-label">Sáb</div>
+                ${dayNames.map(d => `<div class="custom-calendar-day-label">${d}</div>`).join('')}
                 ${Array(firstDay).fill('<div class="custom-calendar-day disabled"></div>').join('')}
                 ${Array.from({length: daysInMonth}, (_, i) => {
                     const day = i + 1;
@@ -2173,7 +2698,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
 
     async function loadModalEditSlots() {
         if (!modalEditState.date || !modalEditState.staffId) {
-            editSlotsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 1.5rem; color: var(--gray); font-size: 0.8rem;">Selecione uma data no calendário</div>';
+            editSlotsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 1.5rem; color: var(--gray); font-size: 0.8rem;">${window.t('modal.selectCalendarDate')}</div>`;
             return;
         }
 
@@ -2203,11 +2728,11 @@ statNumbers.forEach(el => statsObserver.observe(el));
             const appointments = (appRes.data || []).filter(a => String(a.id) !== String(modalEditState.appointmentId) && a.status !== 'cancelled');
 
             if (!bh || bh.is_closed) {
-                editSlotsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 1rem; color: var(--gold); font-size: 0.8rem;">Estabelecimento fechado neste dia</div>';
+                editSlotsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 1rem; color: var(--gold); font-size: 0.8rem;">${window.t('booking.closedDay')}</div>`;
                 return;
             }
             if (sh && sh.is_closed) {
-                editSlotsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 1rem; color: var(--gold); font-size: 0.8rem;">Profissional indisponível neste dia</div>';
+                editSlotsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 1rem; color: var(--gold); font-size: 0.8rem;">${window.t('modal.staffUnavailable')}</div>`;
                 return;
             }
 
@@ -2257,7 +2782,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
 
             editSlotsGrid.innerHTML = '';
             if (slots.length === 0) {
-                editSlotsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 1rem; color: var(--gold); font-size: 0.8rem;">Sem horários livres para este dia</div>';
+                editSlotsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 1rem; color: var(--gold); font-size: 0.8rem;">${window.t('modal.noSlotsForDay')}</div>`;
                 return;
             }
 
@@ -2277,7 +2802,7 @@ statNumbers.forEach(el => statsObserver.observe(el));
 
         } catch (err) {
             console.error(err);
-            editSlotsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 1rem; color: #ff6b6b; font-size: 0.8rem;">Erro ao carregar: ${err.message}</div>`;
+            editSlotsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 1rem; color: #ff6b6b; font-size: 0.8rem;">${escapeHTML(window.t('modal.loadError', { msg: err.message }))}</div>`;
         }
     }
 
@@ -2313,10 +2838,10 @@ statNumbers.forEach(el => statsObserver.observe(el));
             });
 
             const result = await response.json();
-            if (!response.ok) throw new Error(result.error || 'Erro ao alterar horário');
+            if (!response.ok) throw new Error(result.error || window.t('modal.updateError'));
 
             editFeedback.style.color = '#a3cf9a';
-            editFeedback.innerHTML = '✓ Horário atualizado com sucesso!';
+            editFeedback.innerHTML = window.t('modal.updateSuccess');
 
             setTimeout(() => {
                 modalViewEdit.classList.remove('active');
@@ -2339,6 +2864,41 @@ statNumbers.forEach(el => statsObserver.observe(el));
     }
     editBackBtn.addEventListener('click', goBackFromEdit);
     editCancelBtn.addEventListener('click', goBackFromEdit);
+
+    window.onLanguageChange = () => {
+        if (serviceSelect.options[0] && serviceSelect.options[0].value === '') {
+            serviceSelect.options[0].textContent = services.length ? window.t('booking.chooseService') : window.t('booking.loadingServices');
+        }
+        updateCustomDropdown(serviceSelect, serviceWrapper, serviceTrigger, serviceOptions, window.t('booking.chooseService'));
+
+        if (staffSelect.options[0] && staffSelect.options[0].value === '') {
+            staffSelect.options[0].textContent = selectedService
+                ? (staffList.length ? window.t('booking.chooseStaff') : window.t('booking.noStaff'))
+                : window.t('booking.selectServiceFirst');
+        }
+        updateCustomDropdown(staffSelect, staffWrapper, staffTrigger, staffOptions, selectedService ? window.t('booking.chooseStaff') : window.t('booking.selectServiceFirst'));
+
+        dateInput.placeholder = selectedStaff ? window.t('booking.chooseDate') : window.t('booking.selectStaffFirst');
+
+        if (timeSelect.options[0] && timeSelect.options[0].value === '') {
+            if (!selectedStaff || !selectedDateStr) {
+                timeSelect.options[0].textContent = window.t('booking.selectStaffAndDate');
+            } else if (!timeSelect.disabled) {
+                timeSelect.options[0].textContent = window.t('booking.chooseTime');
+            }
+        }
+        updateCustomDropdown(timeSelect, timeWrapper, timeTrigger, timeOptions, (!selectedStaff || !selectedDateStr) ? window.t('booking.selectStaffAndDate') : window.t('booking.chooseTime'));
+
+        if (calendarPopover.classList.contains('active')) {
+            renderCustomCalendar();
+        }
+        if (modalViewEdit.classList.contains('active')) {
+            renderModalEditCalendar();
+            if (!modalEditState.date || !modalEditState.staffId) {
+                editSlotsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 1.5rem; color: var(--gray); font-size: 0.8rem;">${window.t('modal.selectCalendarDate')}</div>`;
+            }
+        }
+    };
 })();
 </script>
 </body></html>
